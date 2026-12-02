@@ -2,8 +2,8 @@
 
 > Live aggregator powered by GitHub Actions, TypeScript, ATS APIs, YC & Paginated Scrapers.
 
-**Last Checked:** `Mon, 30 Nov 2026 21:05:58 GMT`  
-**Active Positions Found:** `10`
+**Last Checked:** `Wed, 02 Dec 2026 05:37:56 GMT`  
+**Active Positions Found:** `7`
 
 ---
 
@@ -16,9 +16,6 @@
 | ✅ Active | **Sardine Ai** | Fraud Forward | Remote / Flexible | Full-time | [Apply](https://www.sardine.ai/careers?page=5#top) |
 | ✅ Active | **Bitwarden** | Developer hub | Remote / Flexible | Full-time | [Apply](https://bitwarden.com/careers/?page=5) |
 | ✅ Active | **stripe** | Developer blog | Remote / Flexible | Full-time | [Apply](https://stripe.dev/) |
-| ✅ Active | **Peakflo** | Forward Deployed Engineer (FDE) - (India/Remote)IN / Remote (IN)₹1M - ₹1.3M INR1+ yearsApply Now › | Remote | Full-time | [Apply](https://www.ycombinator.com/companies/peakflo/jobs/vIrPzMj-forward-deployed-engineer-fde-india-remote) |
-| ✅ Active | **Peakflo** | Forward Deployed Engineer (FDE) - (India/Remote)IN / Remote (IN)₹1M - ₹1.3M INR1+ years | Remote | Full-time | [Apply](https://www.ycombinator.com/companies/peakflo/jobs/vIrPzMj-forward-deployed-engineer-fde-india-remote) |
-| ✅ Active | **Peakflo** | Forward Deployed Engineer (FDE) - (India/Remote) | Remote | Full-time | [Apply](https://www.ycombinator.com/companies/peakflo/jobs/vIrPzMj-forward-deployed-engineer-fde-india-remote) |
 
 
 ---  
