@@ -2,7 +2,7 @@
 
 > Live aggregator powered by GitHub Actions, TypeScript, ATS APIs, YC & Paginated Scrapers.
 
-**Last Checked:** `Thu, 03 Dec 2026 10:03:49 GMT`  
+**Last Checked:** `Fri, 04 Dec 2026 16:48:36 GMT`  
 **Active Positions Found:** `7`
 
 ---
