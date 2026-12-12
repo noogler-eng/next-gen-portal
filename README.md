@@ -2,14 +2,13 @@
 
 > Live aggregator powered by GitHub Actions, TypeScript, ATS APIs, YC & Paginated Scrapers.
 
-**Last Checked:** `Sat, 12 Dec 2026 01:21:22 GMT`  
-**Active Positions Found:** `5`
+**Last Checked:** `Sat, 12 Dec 2026 23:55:04 GMT`  
+**Active Positions Found:** `4`
 
 ---
 
 | Status | Company | Role / Title | Location | Type | Direct Apply |
 | :---: | :--- | :--- | :--- | :---: | :---: |
-| ✅ Active | **dscout** | Software Engineer - India | Remote - India | Full-time | [Apply](https://job-boards.greenhouse.io/dscout/jobs/4370266009) |
 | ✅ Active | **Bitgo** | Backend Engineer E3 - India | India | Full-time | [Apply](https://job-boards.greenhouse.io/bitgo/jobs/8869949002) |
 | ✅ Active | **Sardine Ai** | Fraud Forward | Remote / Flexible | Full-time | [Apply](https://www.sardine.ai/careers?page=5#top) |
 | ✅ Active | **Bitwarden** | Developer hub | Remote / Flexible | Full-time | [Apply](https://bitwarden.com/careers/?page=5) |
