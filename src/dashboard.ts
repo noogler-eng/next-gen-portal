@@ -74,8 +74,7 @@ export function renderDashboard(
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Career Portal</title>
 <style>
-:root{--bg:#f7f6f3;--card:#fff;--ink:#1c1917;--mute:#6f6a64;--line:#e7e3dd;--accent:#d9531e;--soft:#fdf0ea;--shadow:0 1px 2px rgb(0 0 0/.05)}
-@media (prefers-color-scheme:dark){:root{--bg:#121110;--card:#1c1a18;--ink:#f5f5f4;--mute:#a8a29e;--line:#322e2a;--accent:#fb8146;--soft:#33211a;--shadow:none}}
+:root{color-scheme:dark;--bg:#121110;--card:#1c1a18;--ink:#f5f5f4;--mute:#a8a29e;--line:#322e2a;--accent:#fb8146;--soft:#33211a;--shadow:none}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:1040px;margin:0 auto;padding:28px 16px 48px}
