@@ -1,1081 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Startup Job Board | YC-Style Career Portal</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style> body { font-family: 'Inter', sans-serif; } </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Portal</title>
+<style>
+:root{--bg:#f7f6f3;--card:#fff;--ink:#1c1917;--mute:#6f6a64;--line:#e7e3dd;--accent:#d9531e;--soft:#fdf0ea;--shadow:0 1px 2px rgb(0 0 0/.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#121110;--card:#1c1a18;--ink:#f5f5f4;--mute:#a8a29e;--line:#322e2a;--accent:#fb8146;--soft:#33211a;--shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 48px}
+h1{margin:0;font-size:26px;letter-spacing:-.02em}
+a{color:inherit}
+.mute{color:var(--mute);font-size:12.5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600}
+details a{display:inline-block;margin:8px 6px 0 0;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:12.5px}
+details a:hover{border-color:var(--accent);color:var(--accent)}
+.bar{position:sticky;top:0;z-index:1;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tabs,.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters{margin-top:8px}
+input,select,button{max-width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 11px}
+#q{width:100%;padding:10px 14px;margin-bottom:8px}
+.filters select{flex:1 1 170px}
+button{cursor:pointer}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);color:var(--accent);font-weight:600}
+#count{margin:0 0 8px}
+.job{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.job:hover{border-color:var(--accent)}
+.job.applied{opacity:.55}
+.avatar{width:40px;height:40px;flex:none;border-radius:10px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:17px}
+.info{flex:1 1 300px;min-width:0;overflow-wrap:anywhere}
+.title{font-size:15px;font-weight:600}
+.company{color:var(--mute);font-size:13px}
+.tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin:6px 5px 0 0;font-size:12px;color:var(--mute)}
+.new{background:var(--soft);border-color:transparent;color:var(--accent);font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.actions button,.people{font-size:12.5px;padding:5px 10px}
+.people{color:var(--mute)}
+a.apply{background:var(--accent);color:#fff;text-decoration:none;border-radius:9px;padding:7px 16px;font-weight:600}
+.empty{text-align:center;color:var(--mute);padding:48px 0}
+#more{display:block;margin:16px auto}
+[hidden]{display:none!important}
+</style>
 </head>
-<body class="bg-[#f6f6ef] text-[#222222] min-h-screen antialiased">
-  
-  <div class="bg-[#f16529] h-1.5 w-full"></div>
-
-  <div class="max-w-6xl mx-auto px-4 py-8">
-    
-    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b border-stone-200 pb-6 mb-6 gap-4">
-      <div class="flex items-center gap-3">
-        <div class="bg-[#f16529] text-white font-bold px-3 py-2 rounded text-lg tracking-wider shadow-sm">YC</div>
-        <div>
-          <h1 class="text-2xl font-bold tracking-tight text-stone-900">Startup Job Board</h1>
-          <p class="text-stone-500 text-xs mt-0.5">Aggregated roles across top startups, YC companies & tech firms</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-3 text-xs text-stone-600 bg-white border border-stone-200 px-3 py-2 rounded-lg shadow-sm">
-        <div>Openings: <span class="font-bold text-stone-900">42</span></div>
-        <div class="w-px h-3 bg-stone-200"></div>
-        <div>Updated: <span class="font-mono text-stone-500">2026-12-27 05:34 UTC</span></div>
-      </div>
-    </header>
-
-    <div class="mb-6">
-      <div class="relative">
-        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-stone-400">🔍</span>
-        <input type="text" id="searchInput" placeholder="Search by company name, role title, or location..." 
-          class="w-full bg-white border border-stone-300 rounded-lg pl-10 pr-4 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:border-[#f16529] focus:ring-1 focus:ring-[#f16529] shadow-sm transition-all">
-      </div>
-    </div>
-
-    <div class="bg-white border border-stone-200 rounded-xl overflow-hidden shadow-sm">
-      <div class="divide-y divide-stone-100" id="jobList">
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">HackerRank</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Forward Deployed Engineer</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Hybrid in Bengaluru, India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/hackerrank/jobs/7461142" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">HighRadius</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Forward Deployed Engineer (AP)</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Hyderabad, Telangana, India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">2+ yrs</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://www.highradius.com/about/careers-list/?gh_jid=7601743003" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">HighRadius</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Forward Deployed Engineer (Expansion)</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Hyderabad, Telangana, India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">3+ yrs</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://www.highradius.com/about/careers-list/?gh_jid=7565703003" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">HighRadius</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Forward Deployed Engineer II</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Hyderabad, Telangana, India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">3+ yrs</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://www.highradius.com/about/careers-list/?gh_jid=7705552003" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Paytm</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Forward Deployed Engineer</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Bangalore, Karnataka, Noida, Uttar Pradesh</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time Employment</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://jobs.lever.co/paytm/7e33e30e-af1e-4f21-ae0c-b91881731bb7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Metabase</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Engineer (Frontend)</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Global Remote</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time (remote)</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://jobs.lever.co/metabase/8f02d3fa-edf4-4433-a6d1-4f9e517ac8f9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Plane</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Engineer, Frontend (React)</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://jobs.ashbyhq.com/plane/15cf6387-af74-4616-924f-3659fb76de01" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Sarvam</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Development Engineer 2, Frontend</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Delhi</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">OnSite</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">3+ yrs</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://jobs.ashbyhq.com/sarvam/10a352d0-a65b-4599-8998-e09deef34349" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Canonical</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">C++/Rust Graphics and Windowing System Software Engineer - Mir</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Home Based - APAC; Home based - EMEA</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">2+ yrs</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/canonical/jobs/4439935" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Canonical</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Go (Golang) Software Engineer, Developer Tooling and Containers</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Home Based - APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/canonical/jobs/4857458" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Canonical</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Home based - Worldwide</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/canonical/jobs/8456286" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Canonical</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Junior Ubuntu Software Engineer</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Home based - Worldwide</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/canonical/jobs/6707669" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Canonical</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Linux Devices Software Engineer</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Home based - Worldwide; Office Based - Taipei, Taiwan</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/canonical/jobs/5140562" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Canonical</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Linux Software Engineer - Ubuntu for Next-Gen Silicon (multiple roles and seniority levels)</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Home Based - Americas; Home Based - APAC; Home based - EMEA</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/canonical/jobs/7432750" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Canonical</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Open Source Networking Software Engineer - ToR Switch / SmartNIC / DPU </div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Home Based - Americas; Home Based - APAC; Office Based - Beijing, China; Office Based - Taipei, Taiwan</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/canonical/jobs/5660661" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Canonical</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Python and Kubernetes Software Engineer - Data, Workflows, AI/ML &amp; Analytics</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Home based - Worldwide</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/canonical/jobs/5703396" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Canonical</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Security Software Engineer</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Home based - Worldwide</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/canonical/jobs/5146620" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Canonical</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Engineer - App Stores</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Home based - Worldwide</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/canonical/jobs/3159992" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Canonical</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Engineer, Cloud - Sustaining Engineering</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Home based - Worldwide</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/canonical/jobs/3062022" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Canonical</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Engineer - L3 Support</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Home based - Worldwide</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/canonical/jobs/6635671" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Canonical</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Engineer - Python and K8s</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Home based - Worldwide</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/canonical/jobs/3752633" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Canonical</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Engineer - Python - Container Images</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Home Based - Americas; Home Based - APAC; Home based - EMEA</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/canonical/jobs/6222476" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Canonical</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Engineer - Secure Container Images</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Home Based - Americas; Home Based - APAC; Home based - EMEA</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">0+ yrs</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/canonical/jobs/8130859" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Canonical</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Engineer - Solutions Engineering</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Home based - Worldwide</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/canonical/jobs/3290946" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Canonical</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Engineer, Sustaining Engineering</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Home based - Worldwide</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/canonical/jobs/3326693" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Canonical</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Maintenance Engineer</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Home based - Worldwide</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/canonical/jobs/6635681" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Canonical</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Support Engineer</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Home based - Worldwide</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/canonical/jobs/6635593" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Canonical</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Ubuntu Software Engineer</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Home based - Worldwide</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">2+ yrs</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/canonical/jobs/6707824" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">GitLab</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Enterprise Applications Developer, Enterprise AI</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Bangalore, India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/gitlab/jobs/8940982002" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">GitLab</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Engineer, Delivery : Release</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Bangalore, India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/gitlab/jobs/8916232002" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">HackerRank</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Development Engineer in Test II</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Hybrid in Bangalore, India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">3+ yrs</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://job-boards.greenhouse.io/hackerrank/jobs/8155938" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Metabase</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Engineer (Backend)</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Global Remote</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time (remote)</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://jobs.lever.co/metabase/85f454d8-e795-4978-8a2b-4b8bfa7d7c37" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Plane</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Engineer, Backend (Node.js)</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://jobs.ashbyhq.com/plane/188f905e-3f6f-4569-9a32-d8ec48dfe656" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Plane</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Engineer, Backend (Python)</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://jobs.ashbyhq.com/plane/00beeb42-56c0-48ce-9082-9fba93836b54" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Plane</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Engineer, DevOps</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://jobs.ashbyhq.com/plane/0076054c-1df5-4f73-88b0-2af635e20f51" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Sarvam</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Development Engineer 2</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Delhi</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">OnSite</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">3+ yrs</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://jobs.ashbyhq.com/sarvam/86ae80f8-b7eb-43a4-afde-fef58e77e23e" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Sarvam</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Development Engineer 2, API Platform</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Bengaluru</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">OnSite</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">India</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">3+ yrs</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://jobs.ashbyhq.com/sarvam/fd9ca9f7-c546-4264-acc6-ee4e58c0e693" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Supabase</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Engineer - Spark (APAC)</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Remote, APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Full-time</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://jobs.ashbyhq.com/supabase/b75ba81e-54cc-4393-a575-bc41776b0113" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Supabase</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Engineer - Turso</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Remote, Global</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Remote</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://jobs.ashbyhq.com/supabase/7c5eb3fc-1087-4c1c-b3a2-a19fe01dd259" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Supabase</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Product Security Engineer</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Remote, Global</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Remote</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://jobs.ashbyhq.com/supabase/62ad3b86-3a18-435a-ab29-dc62b77154e5" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Supabase</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Engineer - Pipelines</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Remote, Global</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Remote</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://jobs.ashbyhq.com/supabase/d0d03493-8266-4cbc-ae78-cef4195e171d" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">Supabase</span>
-                
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">Software Engineer, Observability - Logging (Japan, Singapore)</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 Remote, APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Remote</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Worldwide/APAC</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">Years not stated</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="https://jobs.ashbyhq.com/supabase/58bdebab-b544-41df-8c25-de6c7ba60723" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        
-      </div>
-    </div>
-
-    <footer class="mt-10 text-center text-xs text-stone-400">
-      Automated Startup Job Portal &bull; India & remote roles, early career
-    </footer>
-
-  </div>
-
-  <script>
-    const searchInput = document.getElementById('searchInput');
-    const jobCards = document.querySelectorAll('.job-card');
-
-    searchInput.addEventListener('input', (e) => {
-      const term = e.target.value.toLowerCase();
-      jobCards.forEach(card => {
-        const company = card.querySelector('.company-name').textContent.toLowerCase();
-        const title = card.querySelector('.job-title').textContent.toLowerCase();
-        const location = card.querySelector('.location-text').textContent.toLowerCase();
-        if (company.includes(term) || title.includes(term) || location.includes(term)) {
-          card.style.display = '';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    });
-  </script>
+<body>
+<main>
+<h1>Career Portal</h1>
+<div class="mute">Updated Sun, 27 Dec 2026 06:01:38 GMT. India (office or remote) and remote roles elsewhere. Confirm eligibility and experience on each posting.</div>
+<div class="stats">
+<div class="stat"><b>112</b><span class="mute">Openings</span></div>
+<div class="stat"><b>34</b><span class="mute">Companies</span></div>
+<div class="stat"><b>19</b><span class="mute">In India</span></div>
+<div class="stat"><b>18</b><span class="mute">New today</span></div>
+</div>
+<details><summary>Find hiring posts and people on LinkedIn</summary>
+<a href="https://www.linkedin.com/search/results/content/?keywords=hiring%20react%20native%20developer&amp;sortBy=%22date_posted%22" target="_blank" rel="noopener noreferrer">Posts: hiring React Native</a><a href="https://www.linkedin.com/search/results/content/?keywords=hiring%20forward%20deployed%20engineer&amp;sortBy=%22date_posted%22" target="_blank" rel="noopener noreferrer">Posts: hiring Forward Deployed Engineer</a><a href="https://www.linkedin.com/search/results/content/?keywords=hiring%20software%20engineer%20remote%201%2B%20years&amp;sortBy=%22date_posted%22" target="_blank" rel="noopener noreferrer">Posts: remote junior software engineer</a><a href="https://www.linkedin.com/search/results/content/?keywords=we%20are%20hiring%20frontend%20developer&amp;sortBy=%22date_posted%22" target="_blank" rel="noopener noreferrer">Posts: hiring frontend developer</a><a href="https://www.linkedin.com/search/results/content/?keywords=we%20are%20hiring%20backend%20developer&amp;sortBy=%22date_posted%22" target="_blank" rel="noopener noreferrer">Posts: hiring backend developer</a><a href="https://www.linkedin.com/search/results/content/?keywords=we%20are%20hiring%20software%20engineer%20India&amp;sortBy=%22date_posted%22" target="_blank" rel="noopener noreferrer">Posts: hiring SWE in India</a><a href="https://www.linkedin.com/search/results/people/?keywords=react%20native%20engineer%20India" target="_blank" rel="noopener noreferrer">People: React Native engineers in India</a><a href="https://www.linkedin.com/search/results/people/?keywords=forward%20deployed%20engineer" target="_blank" rel="noopener noreferrer">People: Forward Deployed Engineers</a><a href="https://www.linkedin.com/search/results/people/?keywords=technical%20recruiter%20startup%20India" target="_blank" rel="noopener noreferrer">People: tech recruiters in India</a>
+</details>
+<div class="bar">
+<input id="q" type="search" placeholder="Search company, title or location" aria-label="Search">
+<div class="tabs" id="tabs">
+<button data-show="" aria-pressed="true">All</button>
+<button data-show="new" aria-pressed="false">New today</button>
+<button data-show="posts" aria-pressed="false">Hiring posts</button>
+<button data-show="saved" aria-pressed="false">Saved</button>
+<button data-show="applied" aria-pressed="false">Applied</button>
+</div>
+<div class="filters">
+<select id="company" aria-label="Company"><option value="">All companies</option></select>
+<select id="region" aria-label="Region"><option value="">All regions</option><option value="India">India</option><option value="Worldwide/APAC">Worldwide / APAC</option><option value="Europe/UK remote">Europe / UK remote</option><option value="Remote">Remote, country unstated</option></select>
+<select id="role" aria-label="Role"><option value="">All roles</option><option value="0">React Native / Mobile</option><option value="1">Forward Deployed</option><option value="2">React / Full stack</option><option value="3">Other software</option></select>
+<select id="years" aria-label="Experience"><option value="">Any experience</option><option value="1">Up to 1 year or unstated</option><option value="2">Up to 2 years or unstated</option><option value="3">Up to 3 years or unstated</option></select>
+<button id="reset">Clear filters</button>
+</div>
+</div>
+<p class="mute" id="count" aria-live="polite"></p>
+<div id="list"></div>
+<button id="more">Show more</button>
+</main>
+<script id="data" type="application/json">[{"id":"ashby-elevenlabs-1b90a2b2-1352-458d-b2b7-3900f6e02df5","c":"ElevenLabs","t":"Mobile Engineer - ElevenMusic","u":"https://jobs.ashbyhq.com/ElevenLabs/1b90a2b2-1352-458d-b2b7-3900f6e02df5","l":"Remote, Croatia, Hungary, Switzerland, Poland, United Kingdom","r":"Europe/UK remote","k":0,"y":null,"n":false,"p":false},{"id":"hn-50733390","c":"Perry Street Software","t":"Senior Ruby Developer; Senior Mobile Developer | Remote (EU/LatAm/US) | Full-time | https://www.perrystreet.com/careers","u":"https://news.ycombinator.com/item?id=50733390","l":"Senior Ruby Developer; Senior Mobile Developer, Remote (EU/LatAm/US), Full-time, https://www.perrystreet.com/careers","r":"Europe/UK remote","k":0,"y":null,"n":true,"p":true},{"id":"ashby-elevenlabs-2d0016e0-3cc2-4ec7-b164-bc2b83990fb6","c":"ElevenLabs","t":"Forward Deployed Engineer - Software Engineer - United Kingdom","u":"https://jobs.ashbyhq.com/ElevenLabs/2d0016e0-3cc2-4ec7-b164-bc2b83990fb6","l":"London, United Kingdom","r":"Europe/UK remote","k":1,"y":null,"n":false,"p":false},{"id":"ashby-n8n-c9fc97fa-a473-4133-b3cb-502785649ecd","c":"n8n","t":"Forward Deployed Engineer - EMEA","u":"https://jobs.ashbyhq.com/n8n/c9fc97fa-a473-4133-b3cb-502785649ecd","l":"Germany, Bosnia, Norway, Estonia, Latvia, Slovenia, Netherlands, Hungary, Portugal, Poland, Serbia, Austria, Finland, Montenegro, Albania, Lithuania, Slovakia, Ireland, Bulgaria, Denmark, Belgium, Czech Republic, United Kingdom, Croatia, Spain, Greece","r":"Europe/UK remote","k":1,"y":null,"n":false,"p":false},{"id":"lever-paytm-7e33e30e-af1e-4f21-ae0c-b91881731bb7","c":"Paytm","t":"Forward Deployed Engineer","u":"https://jobs.lever.co/paytm/7e33e30e-af1e-4f21-ae0c-b91881731bb7","l":"Bangalore, Karnataka, Noida, Uttar Pradesh","r":"India","k":1,"y":null,"n":false,"p":false},{"id":"ashby-sardine-ae38f6b8-91c6-4914-9113-e146813e2b28","c":"Sardine Ai","t":"Forward Deployed Engineer, Integrations - EU/UK","u":"https://jobs.ashbyhq.com/sardine/ae38f6b8-91c6-4914-9113-e146813e2b28","l":"Europe, United Kingdom, United Kingdom / Europe","r":"Europe/UK remote","k":1,"y":2,"n":false,"p":false},{"id":"hn-50779805","c":"Akademeia Technologies","t":"Senior Full-Stack Engineer (React, TypeScript, Supabase) | Remote (Americas or Europe) | Part-time contract, 10-15 hrs/week","u":"https://news.ycombinator.com/item?id=50779805","l":"Senior Full-Stack Engineer (React, TypeScript, Supabase), Remote (Americas or Europe), Part-time contract, 10-15 hrs/wee","r":"Europe/UK remote","k":2,"y":null,"n":true,"p":true},{"id":"ashby-alan-14729a35-9c9f-479e-860b-3d6c1348a2b0","c":"Alan","t":"Fullstack Software Engineer (x/f/m) - Tech Foundations","u":"https://jobs.ashbyhq.com/alan/14729a35-9c9f-479e-860b-3d6c1348a2b0","l":"Anywhere in France, Belgium, Spain","r":"Europe/UK remote","k":2,"y":3,"n":false,"p":false},{"id":"ashby-alan-9160db0d-a894-4fba-be07-c4b9f6fd2605","c":"Alan","t":"Fullstack Software Engineer (x/f/m) - Product Platform","u":"https://jobs.ashbyhq.com/alan/9160db0d-a894-4fba-be07-c4b9f6fd2605","l":"Anywhere in France, Belgium, Spain","r":"Europe/UK remote","k":2,"y":3,"n":false,"p":false},{"id":"ashby-alan-db5dd7b8-0468-4dfc-87ac-03337bf1a674","c":"Alan","t":"Fullstack Software Engineer (x/f/m)","u":"https://jobs.ashbyhq.com/alan/db5dd7b8-0468-4dfc-87ac-03337bf1a674","l":"Anywhere in France, Belgium, Spain","r":"Europe/UK remote","k":2,"y":3,"n":false,"p":false},{"id":"ashby-alan-3b78382c-b243-46c1-a22e-a67850b21821","c":"Alan","t":"Fullstack Software Engineer (x/f/m) - Agentic Platform","u":"https://jobs.ashbyhq.com/alan/3b78382c-b243-46c1-a22e-a67850b21821","l":"Anywhere in France, Belgium, Spain","r":"Europe/UK remote","k":2,"y":3,"n":false,"p":false},{"id":"ashby-alan-365d6221-3e0f-4243-a1fe-7dd1c284f1c0","c":"Alan","t":"Fullstack Software Engineer (x/f/m) - Mo Medical","u":"https://jobs.ashbyhq.com/alan/365d6221-3e0f-4243-a1fe-7dd1c284f1c0","l":"Anywhere in France, Belgium, Spain","r":"Europe/UK remote","k":2,"y":3,"n":false,"p":false},{"id":"ashby-alan-eecbe61b-ca24-4251-a0dc-f52ee7969e28","c":"Alan","t":"Fullstack Software Engineer (x/f/m) - Mo Companion","u":"https://jobs.ashbyhq.com/alan/eecbe61b-ca24-4251-a0dc-f52ee7969e28","l":"Anywhere in France, Belgium, Spain","r":"Europe/UK remote","k":2,"y":3,"n":false,"p":false},{"id":"ashby-elevenlabs-c7d59014-b918-4c15-ae33-79f5c9f2cf9f","c":"ElevenLabs","t":"Full-Stack Engineer (Backend Leaning)","u":"https://jobs.ashbyhq.com/ElevenLabs/c7d59014-b918-4c15-ae33-79f5c9f2cf9f","l":"United Kingdom, Dublin, United States, New York, Sofia, Germany, Portugal, Madrid, Boston, Amsterdam, Bulgaria","r":"Europe/UK remote","k":2,"y":null,"n":false,"p":false},{"id":"ashby-elevenlabs-6a530871-b6c6-4783-ac6b-69cc3b084192","c":"ElevenLabs","t":"Full-Stack Engineer","u":"https://jobs.ashbyhq.com/ElevenLabs/6a530871-b6c6-4783-ac6b-69cc3b084192","l":"United Kingdom, Dublin, Spain, United States, New York, Sofia, Germany, Boston, Amsterdam, Bulgaria","r":"Europe/UK remote","k":2,"y":null,"n":false,"p":false},{"id":"ashby-elevenlabs-ce3d5a59-fb8c-482b-bc3f-60e44576c5e0","c":"ElevenLabs","t":"Full-Stack Engineer (Backend Leaning) - Platform Engineering","u":"https://jobs.ashbyhq.com/ElevenLabs/ce3d5a59-fb8c-482b-bc3f-60e44576c5e0","l":"Remote, Ireland, Europe, United States, United Kingdom","r":"Europe/UK remote","k":2,"y":null,"n":false,"p":false},{"id":"ashby-elevenlabs-e4e0450f-d139-4f8e-b210-2f326a680d90","c":"ElevenLabs","t":"Full-Stack Engineer (Backend Leaning) - Payments Engineering","u":"https://jobs.ashbyhq.com/ElevenLabs/e4e0450f-d139-4f8e-b210-2f326a680d90","l":"Remote, Ireland, Europe, United States, United Kingdom","r":"Europe/UK remote","k":2,"y":null,"n":false,"p":false},{"id":"ashby-elevenlabs-35813150-a851-4821-b732-a037b4e6c4fe","c":"ElevenLabs","t":"Full-Stack Engineer - Creative Agents ","u":"https://jobs.ashbyhq.com/ElevenLabs/35813150-a851-4821-b732-a037b4e6c4fe","l":"Remote, Europe, Switzerland, United Kingdom, Netherlands","r":"Europe/UK remote","k":2,"y":null,"n":false,"p":false},{"id":"ashby-elevenlabs-3abf96ca-2937-4290-9d23-5208aece08b2","c":"ElevenLabs","t":"Full-Stack Engineer - Ads Engine","u":"https://jobs.ashbyhq.com/ElevenLabs/3abf96ca-2937-4290-9d23-5208aece08b2","l":"Remote, Europe, Switzerland, United Kingdom, Netherlands","r":"Europe/UK remote","k":2,"y":null,"n":false,"p":false},{"id":"ashby-elevenlabs-34dbe44c-9815-40b2-81f4-91c607fd84b2","c":"ElevenLabs","t":"Full-Stack Engineer - ElevenCreative Enterprise","u":"https://jobs.ashbyhq.com/ElevenLabs/34dbe44c-9815-40b2-81f4-91c607fd84b2","l":"Remote, Europe, Switzerland, United Kingdom, Netherlands","r":"Europe/UK remote","k":2,"y":null,"n":false,"p":false},{"id":"ashby-elevenlabs-0547cf3a-856f-4db2-8307-73db634c4096","c":"ElevenLabs","t":"Full-Stack Engineer - ElevenMusic","u":"https://jobs.ashbyhq.com/ElevenLabs/0547cf3a-856f-4db2-8307-73db634c4096","l":"Remote, Denmark, United Kingdom, Netherlands, France","r":"Europe/UK remote","k":2,"y":null,"n":false,"p":false},{"id":"ashby-elevenlabs-777342d9-9256-4227-8aaa-8bd8e4b6a08b","c":"ElevenLabs","t":"Full-Stack Engineer (Backend Leaning) - Poland","u":"https://jobs.ashbyhq.com/ElevenLabs/777342d9-9256-4227-8aaa-8bd8e4b6a08b","l":"Poland, Warsaw","r":"Europe/UK remote","k":2,"y":null,"n":false,"p":false},{"id":"ashby-elevenlabs-ee02db36-19e1-4a0c-9b74-4cc8cda524df","c":"ElevenLabs","t":"Full-Stack Engineer (Front-End Leaning) - Poland","u":"https://jobs.ashbyhq.com/ElevenLabs/ee02db36-19e1-4a0c-9b74-4cc8cda524df","l":"Poland, Warsaw","r":"Europe/UK remote","k":2,"y":null,"n":false,"p":false},{"id":"ashby-elevenlabs-44f6bfc2-f5c3-45ff-98a2-229be504914b","c":"ElevenLabs","t":"Full-Stack Engineer - Poland","u":"https://jobs.ashbyhq.com/ElevenLabs/44f6bfc2-f5c3-45ff-98a2-229be504914b","l":"Poland, Warsaw","r":"Europe/UK remote","k":2,"y":null,"n":false,"p":false},{"id":"hn-50753656","c":"FAVSTAR TECH","t":"Full Stack, FDE, ML Eng, ML Researcher, DevOps | Trainee - FDE | REMOTE (India/Japan)","u":"https://news.ycombinator.com/item?id=50753656","l":"Full Stack, FDE, ML Eng, ML Researcher, DevOps, Trainee - FDE, REMOTE (India/Japan)","r":"India","k":2,"y":null,"n":true,"p":true},{"id":"ashby-infisical-a7c8a660-ae2a-467c-91dd-db34cfce29e7","c":"Infisical","t":"Full Stack Engineer","u":"https://jobs.ashbyhq.com/infisical/a7c8a660-ae2a-467c-91dd-db34cfce29e7","l":"United States, United Kingdom, Brazil, Canada","r":"Europe/UK remote","k":2,"y":null,"n":false,"p":false},{"id":"hn-50743008","c":"Literal Labs","t":"Full Stack, FDE, ML Eng, ML Researcher, DevOps | Junior - Principal | REMOTE(UK / EU)","u":"https://news.ycombinator.com/item?id=50743008","l":"Full Stack, FDE, ML Eng, ML Researcher, DevOps, Junior - Principal, REMOTE(UK / EU)","r":"Europe/UK remote","k":2,"y":null,"n":true,"p":true},{"id":"lever-metabase-8f02d3fa-edf4-4433-a6d1-4f9e517ac8f9","c":"Metabase","t":"Software Engineer (Frontend)","u":"https://jobs.lever.co/metabase/8f02d3fa-edf4-4433-a6d1-4f9e517ac8f9","l":"Global Remote","r":"Worldwide/APAC","k":2,"y":null,"n":false,"p":false},{"id":"ashby-plane-15cf6387-af74-4616-924f-3659fb76de01","c":"Plane","t":"Software Engineer, Frontend (React)","u":"https://jobs.ashbyhq.com/plane/15cf6387-af74-4616-924f-3659fb76de01","l":"India","r":"India","k":2,"y":null,"n":false,"p":false},{"id":"ashby-sarvam-10a352d0-a65b-4599-8998-e09deef34349","c":"Sarvam","t":"Software Development Engineer 2, Frontend","u":"https://jobs.ashbyhq.com/sarvam/10a352d0-a65b-4599-8998-e09deef34349","l":"Delhi","r":"India","k":2,"y":3,"n":false,"p":false},{"id":"hn-50808083","c":"Acquill","t":"Accounting Product Specialist (CPA); engineers, designers, marketers | REMOTE (Canada, US, UK, Australia, New Zealand) | Full-time | https:/","u":"https://news.ycombinator.com/item?id=50808083","l":"Accounting Product Specialist (CPA); engineers, designers, marketers, REMOTE (Canada, US, UK, Australia, New Zealand), F","r":"Europe/UK remote","k":3,"y":null,"n":true,"p":true},{"id":"ashby-alan-3d583840-d762-45a7-ac7e-07b590c6cbd2","c":"Alan","t":"Security Software Engineer (x/f/m) - Tech Foundations","u":"https://jobs.ashbyhq.com/alan/3d583840-d762-45a7-ac7e-07b590c6cbd2","l":"Anywhere in France, Belgium, Spain","r":"Europe/UK remote","k":3,"y":3,"n":false,"p":false},{"id":"hn-50843259","c":"ALBERT","t":"REMOTE, ALMOST ANYWHERE | New grads who’ve SHIPPED AI features (max 2 years out of school) + Principal/Distinguished engineers for net-new c","u":"https://news.ycombinator.com/item?id=50843259","l":"REMOTE, ALMOST ANYWHERE, New grads who’ve SHIPPED AI features (max 2 years out of school) + Principal/Distinguished engi","r":"Worldwide/APAC","k":3,"y":null,"n":true,"p":true},{"id":"hn-50798280","c":"Better Stack","t":"https://betterstack.com/ | /^Full-?stack Engineer$/i | Remote (North America & Europe)","u":"https://news.ycombinator.com/item?id=50798280","l":"https://betterstack.com/, /^Full-?stack Engineer$/i, Remote (North America & Europe)","r":"Europe/UK remote","k":3,"y":null,"n":true,"p":true},{"id":"ashby-bolna-f7cc2d1d-5fae-494e-9c5f-06404f82f43b","c":"Bolna","t":"Product Engineer, Backend","u":"https://jobs.ashbyhq.com/bolna/f7cc2d1d-5fae-494e-9c5f-06404f82f43b","l":"Bengaluru","r":"India","k":3,"y":2,"n":false,"p":false},{"id":"ashby-bolna-dae9d4f0-fcef-478d-a774-86e80eb437ac","c":"Bolna","t":"Product Engineer, Voice AI","u":"https://jobs.ashbyhq.com/bolna/dae9d4f0-fcef-478d-a774-86e80eb437ac","l":"Bengaluru","r":"India","k":3,"y":2,"n":false,"p":false},{"id":"gh-canonical-4124053","c":"Canonical","t":"C, Golang Software Engineer working on dqlite, a Raft extension for SQLite","u":"https://job-boards.greenhouse.io/canonical/jobs/4124053","l":"Home based - EMEA","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-4439935","c":"Canonical","t":"C++/Rust Graphics and Windowing System Software Engineer - Mir","u":"https://job-boards.greenhouse.io/canonical/jobs/4439935","l":"Home Based - APAC; Home based - EMEA","r":"Worldwide/APAC","k":3,"y":2,"n":false,"p":false},{"id":"gh-canonical-2969042","c":"Canonical","t":"Distributed Systems Testing Software Engineer, Python / Go","u":"https://job-boards.greenhouse.io/canonical/jobs/2969042","l":"Home Based - Americas; Home based - EMEA","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-4857458","c":"Canonical","t":"Go (Golang) Software Engineer, Developer Tooling and Containers","u":"https://job-boards.greenhouse.io/canonical/jobs/4857458","l":"Home Based - APAC","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-4827747","c":"Canonical","t":"Golang Software Engineer, Commercial Systems","u":"https://job-boards.greenhouse.io/canonical/jobs/4827747","l":"Home based - EMEA","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-4960407","c":"Canonical","t":"Golang System Software Engineer - Containers / Virtualisation","u":"https://job-boards.greenhouse.io/canonical/jobs/4960407","l":"Home Based - Americas; Home based - EMEA","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-8456286","c":"Canonical","t":"Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu","u":"https://job-boards.greenhouse.io/canonical/jobs/8456286","l":"Home based - Worldwide","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-6426388","c":"Canonical","t":"Juju Software Engineer (Go)","u":"https://job-boards.greenhouse.io/canonical/jobs/6426388","l":"Home based - EMEA","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-6707669","c":"Canonical","t":"Junior Ubuntu Software Engineer","u":"https://job-boards.greenhouse.io/canonical/jobs/6707669","l":"Home based - Worldwide","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-5140562","c":"Canonical","t":"Linux Devices Software Engineer","u":"https://job-boards.greenhouse.io/canonical/jobs/5140562","l":"Home based - Worldwide; Office Based - Taipei, Taiwan","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-4394058","c":"Canonical","t":"Linux devices software engineer - snapd","u":"https://job-boards.greenhouse.io/canonical/jobs/4394058","l":"Home Based - Americas; Home based - EMEA","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-7432750","c":"Canonical","t":"Linux Software Engineer - Ubuntu for Next-Gen Silicon (multiple roles and seniority levels)","u":"https://job-boards.greenhouse.io/canonical/jobs/7432750","l":"Home Based - Americas; Home Based - APAC; Home based - EMEA","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-5660661","c":"Canonical","t":"Open Source Networking Software Engineer - ToR Switch / SmartNIC / DPU ","u":"https://job-boards.greenhouse.io/canonical/jobs/5660661","l":"Home Based - Americas; Home Based - APAC; Office Based - Beijing, China; Office Based - Taipei, Taiwan","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-5703396","c":"Canonical","t":"Python and Kubernetes Software Engineer - Data, Workflows, AI/ML & Analytics","u":"https://job-boards.greenhouse.io/canonical/jobs/5703396","l":"Home based - Worldwide","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-6401160","c":"Canonical","t":"Python Software Engineer, Commercial Systems","u":"https://job-boards.greenhouse.io/canonical/jobs/6401160","l":"Home based - EMEA","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-3658005","c":"Canonical","t":"Python Software Engineer - Ubuntu Hardware Certification Team","u":"https://job-boards.greenhouse.io/canonical/jobs/3658005","l":"Home based - EMEA","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-5146620","c":"Canonical","t":"Security Software Engineer","u":"https://job-boards.greenhouse.io/canonical/jobs/5146620","l":"Home based - Worldwide","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-2166631","c":"Canonical","t":"Software Developer in Observability","u":"https://job-boards.greenhouse.io/canonical/jobs/2166631","l":"Home based - EMEA","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-3159992","c":"Canonical","t":"Software Engineer - App Stores","u":"https://job-boards.greenhouse.io/canonical/jobs/3159992","l":"Home based - Worldwide","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-7785136","c":"Canonical","t":"Software Engineer, Automotive and Industrial Architecture","u":"https://job-boards.greenhouse.io/canonical/jobs/7785136","l":"Home based - EMEA","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-1861978","c":"Canonical","t":"Software Engineer, Ceph & Distributed Storage","u":"https://job-boards.greenhouse.io/canonical/jobs/1861978","l":"Home Based - Americas; Home based - EMEA","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-4398031","c":"Canonical","t":"Software Engineer - Cloud Images","u":"https://job-boards.greenhouse.io/canonical/jobs/4398031","l":"Home Based - Americas; Home based - EMEA","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-3062022","c":"Canonical","t":"Software Engineer, Cloud - Sustaining Engineering","u":"https://job-boards.greenhouse.io/canonical/jobs/3062022","l":"Home based - Worldwide","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-4348657","c":"Canonical","t":"Software Engineer - Cross-platform C++ - Multipass","u":"https://job-boards.greenhouse.io/canonical/jobs/4348657","l":"Home based - EMEA","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-3014391","c":"Canonical","t":"Software Engineer - Data Infrastructure ","u":"https://job-boards.greenhouse.io/canonical/jobs/3014391","l":"Home based - EMEA","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-5218601","c":"Canonical","t":"Software Engineer - Data Infrastructure - Kafka","u":"https://job-boards.greenhouse.io/canonical/jobs/5218601","l":"Home based - EMEA","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-5002072","c":"Canonical","t":"Software Engineer - Data Infrastructure - OpenSearch/ElasticSearch","u":"https://job-boards.greenhouse.io/canonical/jobs/5002072","l":"Home based - EMEA","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-5169621","c":"Canonical","t":"Software Engineer - Digital Workplace","u":"https://job-boards.greenhouse.io/canonical/jobs/5169621","l":"Home based - EMEA","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-2614095","c":"Canonical","t":"Software Engineer - Edge AI","u":"https://job-boards.greenhouse.io/canonical/jobs/2614095","l":"Home based - EMEA","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-6635671","c":"Canonical","t":"Software Engineer - L3 Support","u":"https://job-boards.greenhouse.io/canonical/jobs/6635671","l":"Home based - Worldwide","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-2579550","c":"Canonical","t":"Software Engineer - OpenStack","u":"https://job-boards.greenhouse.io/canonical/jobs/2579550","l":"Home Based - Americas; Home based - EMEA","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-3752633","c":"Canonical","t":"Software Engineer - Python and K8s","u":"https://job-boards.greenhouse.io/canonical/jobs/3752633","l":"Home based - Worldwide","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-6222476","c":"Canonical","t":"Software Engineer - Python - Container Images","u":"https://job-boards.greenhouse.io/canonical/jobs/6222476","l":"Home Based - Americas; Home Based - APAC; Home based - EMEA","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-2928962","c":"Canonical","t":"Software Engineer - Python/Golang - Kubernetes","u":"https://job-boards.greenhouse.io/canonical/jobs/2928962","l":"Home Based - Americas; Home based - EMEA","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-8130859","c":"Canonical","t":"Software Engineer - Secure Container Images","u":"https://job-boards.greenhouse.io/canonical/jobs/8130859","l":"Home Based - Americas; Home Based - APAC; Home based - EMEA","r":"Worldwide/APAC","k":3,"y":0,"n":false,"p":false},{"id":"gh-canonical-3290946","c":"Canonical","t":"Software Engineer - Solutions Engineering","u":"https://job-boards.greenhouse.io/canonical/jobs/3290946","l":"Home based - Worldwide","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-3326693","c":"Canonical","t":"Software Engineer, Sustaining Engineering","u":"https://job-boards.greenhouse.io/canonical/jobs/3326693","l":"Home based - Worldwide","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-6635681","c":"Canonical","t":"Software Maintenance Engineer","u":"https://job-boards.greenhouse.io/canonical/jobs/6635681","l":"Home based - Worldwide","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-6635593","c":"Canonical","t":"Software Support Engineer","u":"https://job-boards.greenhouse.io/canonical/jobs/6635593","l":"Home based - Worldwide","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-3182672","c":"Canonical","t":"Ubuntu Core Software Engineer","u":"https://job-boards.greenhouse.io/canonical/jobs/3182672","l":"Home based - EMEA","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-canonical-6707824","c":"Canonical","t":"Ubuntu Software Engineer","u":"https://job-boards.greenhouse.io/canonical/jobs/6707824","l":"Home based - Worldwide","r":"Worldwide/APAC","k":3,"y":2,"n":false,"p":false},{"id":"hn-50733954","c":"ClickHouse","t":"Distributed Data Infrastructure Engineer (Senior / Staff / Principal) | REMOTE (US/EU) | Full-time","u":"https://news.ycombinator.com/item?id=50733954","l":"Distributed Data Infrastructure Engineer (Senior / Staff / Principal), REMOTE (US/EU), Full-time","r":"Europe/UK remote","k":3,"y":null,"n":true,"p":true},{"id":"hn-50759507","c":"CORTEX","t":"REMOTE (UK) | Staff Engineer, Software Engineer, Product Engineer, Business Operations Lead | £45k–£175k | Equity","u":"https://news.ycombinator.com/item?id=50759507","l":"REMOTE (UK), Staff Engineer, Software Engineer, Product Engineer, Business Operations Lead, £45k–£175k, Equity","r":"Europe/UK remote","k":3,"y":null,"n":true,"p":true},{"id":"hn-50718897","c":"Distru ( https://www.distru.com )","t":"AI Product Engineer | AI Product Manager | VP of Product (AI focus) | REMOTE (Americas & Europe) | Full-Time","u":"https://news.ycombinator.com/item?id=50718897","l":"AI Product Engineer, AI Product Manager, VP of Product (AI focus), REMOTE (Americas & Europe), Full-Time","r":"Europe/UK remote","k":3,"y":null,"n":true,"p":true},{"id":"hn-50769237","c":"DocsDocs Technologies","t":"Software Engineer (AI / Automation) | REMOTE (US or India) | Full-time | US: $20/hr + equity; India: USD 1,500/month | https://docs-docs.com","u":"https://news.ycombinator.com/item?id=50769237","l":"Software Engineer (AI / Automation), REMOTE (US or India), Full-time, US: $20/hr + equity; India: USD 1,500/month, https","r":"India","k":3,"y":null,"n":true,"p":true},{"id":"hn-50759755","c":"Enveritas (YC S18, non-profit)","t":"Backend Software Engineer | Remote (Global) | https://enveritas.org/jobs/","u":"https://news.ycombinator.com/item?id=50759755","l":"Backend Software Engineer, Remote (Global), https://enveritas.org/jobs/","r":"Worldwide/APAC","k":3,"y":null,"n":true,"p":true},{"id":"gh-gitlab-8955474002","c":"GitLab","t":"Associate Backend Engineer","u":"https://job-boards.greenhouse.io/gitlab/jobs/8955474002","l":"Remote, United Kingdom","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-gitlab-8962191002","c":"GitLab","t":"Backend Engineer (Go), Primitives: Workflow Engine","u":"https://job-boards.greenhouse.io/gitlab/jobs/8962191002","l":"Remote, United Kingdom","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-gitlab-8912709002","c":"GitLab","t":"Backend Engineer, Source Code: Repository Services (Ruby)","u":"https://job-boards.greenhouse.io/gitlab/jobs/8912709002","l":"Remote, United Kingdom","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-gitlab-8935315002","c":"GitLab","t":"Backend Engineer, Trusted Agentic Development","u":"https://job-boards.greenhouse.io/gitlab/jobs/8935315002","l":"Remote, Poland","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-gitlab-8940982002","c":"GitLab","t":"Enterprise Applications Developer, Enterprise AI","u":"https://job-boards.greenhouse.io/gitlab/jobs/8940982002","l":"Bangalore, India","r":"India","k":3,"y":null,"n":false,"p":false},{"id":"gh-gitlab-8955470002","c":"GitLab","t":"Intermediate Backend Engineer","u":"https://job-boards.greenhouse.io/gitlab/jobs/8955470002","l":"Remote, United Kingdom","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-gitlab-8955478002","c":"GitLab","t":"Intermediate Backend Engineer","u":"https://job-boards.greenhouse.io/gitlab/jobs/8955478002","l":"Remote, Poland","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-gitlab-8773028002","c":"GitLab","t":"Intermediate Backend Engineer, Pipeline Authoring","u":"https://job-boards.greenhouse.io/gitlab/jobs/8773028002","l":"Remote, Poland","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"gh-gitlab-8916232002","c":"GitLab","t":"Software Engineer, Delivery : Release","u":"https://job-boards.greenhouse.io/gitlab/jobs/8916232002","l":"Bangalore, India","r":"India","k":3,"y":null,"n":false,"p":false},{"id":"hn-50719210","c":"InterviewSparrow","t":"Staff Software Engineer (MERN + LangChain) | REMOTE (India) | Full-time | ₹45-65 LPA","u":"https://news.ycombinator.com/item?id=50719210","l":"Staff Software Engineer (MERN + LangChain), REMOTE (India), Full-time, ₹45-65 LPA","r":"India","k":3,"y":null,"n":true,"p":true},{"id":"hn-50837783","c":"Lucia Protocol","t":"luciaprotocol.com | Remote (Worldwide) | Full Time","u":"https://news.ycombinator.com/item?id=50837783","l":"luciaprotocol.com, Remote (Worldwide), Full Time","r":"Worldwide/APAC","k":3,"y":null,"n":true,"p":true},{"id":"hn-50795478","c":"Matcha.fm","t":"REMOTE (Worldwide: US / Canada / Europe / UK / LATAM) | Full-time | https://matcha.fm","u":"https://news.ycombinator.com/item?id=50795478","l":"REMOTE (Worldwide: US / Canada / Europe / UK / LATAM), Full-time, https://matcha.fm","r":"Worldwide/APAC","k":3,"y":null,"n":true,"p":true},{"id":"lever-metabase-85f454d8-e795-4978-8a2b-4b8bfa7d7c37","c":"Metabase","t":"Software Engineer (Backend)","u":"https://jobs.lever.co/metabase/85f454d8-e795-4978-8a2b-4b8bfa7d7c37","l":"Global Remote","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"hn-50763415","c":"Oscilar.com","t":"VPE, Manager - AI Agents,Sr/Staff Software Engineers, Data Scientist, FDE, PM | REMOTE (US/Canada/Brazil/Poland/UK/India) Full-time AI Risk ","u":"https://news.ycombinator.com/item?id=50763415","l":"VPE, Manager - AI Agents,Sr/Staff Software Engineers, Data Scientist, FDE, PM, REMOTE (US/Canada/Brazil/Poland/UK/India)","r":"India","k":3,"y":null,"n":true,"p":true},{"id":"ashby-paddle-7642fac5-d94b-4157-8b19-79a7dbc115ea","c":"Paddle","t":"Software Engineer (Go)","u":"https://jobs.ashbyhq.com/paddle/7642fac5-d94b-4157-8b19-79a7dbc115ea","l":"UK, Portugal, Ireland","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false},{"id":"ashby-plane-188f905e-3f6f-4569-9a32-d8ec48dfe656","c":"Plane","t":"Software Engineer, Backend (Node.js)","u":"https://jobs.ashbyhq.com/plane/188f905e-3f6f-4569-9a32-d8ec48dfe656","l":"India","r":"India","k":3,"y":null,"n":false,"p":false},{"id":"ashby-plane-00beeb42-56c0-48ce-9082-9fba93836b54","c":"Plane","t":"Software Engineer, Backend (Python)","u":"https://jobs.ashbyhq.com/plane/00beeb42-56c0-48ce-9082-9fba93836b54","l":"India","r":"India","k":3,"y":null,"n":false,"p":false},{"id":"ashby-plane-0076054c-1df5-4f73-88b0-2af635e20f51","c":"Plane","t":"Software Engineer, DevOps","u":"https://jobs.ashbyhq.com/plane/0076054c-1df5-4f73-88b0-2af635e20f51","l":"India","r":"India","k":3,"y":null,"n":false,"p":false},{"id":"hn-50717107","c":"PlantingSpace","t":"Full-time | Remote (EU time zone) + Quarterly Meet-ups | https://planting.space","u":"https://news.ycombinator.com/item?id=50717107","l":"Full-time, Remote (EU time zone) + Quarterly Meet-ups, https://planting.space","r":"Europe/UK remote","k":3,"y":null,"n":true,"p":true},{"id":"ashby-sarvam-86ae80f8-b7eb-43a4-afde-fef58e77e23e","c":"Sarvam","t":"Software Development Engineer 2","u":"https://jobs.ashbyhq.com/sarvam/86ae80f8-b7eb-43a4-afde-fef58e77e23e","l":"Delhi","r":"India","k":3,"y":3,"n":false,"p":false},{"id":"ashby-sarvam-fd9ca9f7-c546-4264-acc6-ee4e58c0e693","c":"Sarvam","t":"Software Development Engineer 2, API Platform","u":"https://jobs.ashbyhq.com/sarvam/fd9ca9f7-c546-4264-acc6-ee4e58c0e693","l":"Bengaluru","r":"India","k":3,"y":3,"n":false,"p":false},{"id":"hn-50739101","c":"Scripbox","t":"Software Engineer (Backend) | Bangalore, India | ONSITE | Full-time","u":"https://news.ycombinator.com/item?id=50739101","l":"Software Engineer (Backend), Bangalore, India, ONSITE, Full-time","r":"India","k":3,"y":3,"n":true,"p":true},{"id":"ashby-smallest-f0879803-4119-4278-bcfc-4f0b25df943b","c":"Smallest.ai","t":"Software Engineer - Systems and Reliablity","u":"https://jobs.ashbyhq.com/smallest/f0879803-4119-4278-bcfc-4f0b25df943b","l":"Bengaluru","r":"India","k":3,"y":null,"n":false,"p":false},{"id":"ashby-smallest-ee55fa7b-c0b6-47fe-89f6-b1db15b4b00c","c":"Smallest.ai","t":"Backend Engineer - Payments","u":"https://jobs.ashbyhq.com/smallest/ee55fa7b-c0b6-47fe-89f6-b1db15b4b00c","l":"Bengaluru","r":"India","k":3,"y":3,"n":false,"p":false},{"id":"ashby-supabase-b75ba81e-54cc-4393-a575-bc41776b0113","c":"Supabase","t":"Software Engineer - Spark (APAC)","u":"https://jobs.ashbyhq.com/supabase/b75ba81e-54cc-4393-a575-bc41776b0113","l":"Remote, APAC","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"ashby-supabase-7c5eb3fc-1087-4c1c-b3a2-a19fe01dd259","c":"Supabase","t":"Software Engineer - Turso","u":"https://jobs.ashbyhq.com/supabase/7c5eb3fc-1087-4c1c-b3a2-a19fe01dd259","l":"Remote, Global","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"ashby-supabase-62ad3b86-3a18-435a-ab29-dc62b77154e5","c":"Supabase","t":"Product Security Engineer","u":"https://jobs.ashbyhq.com/supabase/62ad3b86-3a18-435a-ab29-dc62b77154e5","l":"Remote, Global","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"ashby-supabase-d0d03493-8266-4cbc-ae78-cef4195e171d","c":"Supabase","t":"Software Engineer - Pipelines","u":"https://jobs.ashbyhq.com/supabase/d0d03493-8266-4cbc-ae78-cef4195e171d","l":"Remote, Global","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"ashby-supabase-58bdebab-b544-41df-8c25-de6c7ba60723","c":"Supabase","t":"Software Engineer, Observability - Logging (Japan, Singapore)","u":"https://jobs.ashbyhq.com/supabase/58bdebab-b544-41df-8c25-de6c7ba60723","l":"Remote, APAC","r":"Worldwide/APAC","k":3,"y":null,"n":false,"p":false},{"id":"ashby-tem-193d4c92-f586-4b56-8a13-6c1704e1e88b","c":"tem","t":"Product Engineer","u":"https://jobs.ashbyhq.com/tem/193d4c92-f586-4b56-8a13-6c1704e1e88b","l":"United Kingdom","r":"Europe/UK remote","k":3,"y":null,"n":false,"p":false}]</script>
+<script>
+const jobs = JSON.parse(document.getElementById("data").textContent);
+const $ = (id) => document.getElementById(id);
+function load(key) { try { return new Set(JSON.parse(localStorage.getItem(key)) || []); } catch { return new Set(); } }
+const marks = { saved: load("saved"), applied: load("applied") };
+const PAGE = 100;
+let limit = PAGE;
+
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function card(j) {
+  const row = el("div", "job" + (marks.applied.has(j.id) ? " applied" : ""));
+  const info = el("div", "info");
+  info.append(el("div", "title", j.t), el("div", "company", j.c));
+  if (j.n) info.append(el("span", "tag new", "NEW"));
+  info.append(el("span", "tag", j.l), el("span", "tag", j.r), el("span", "tag", j.y === null ? "Years not stated" : j.y + "+ yrs"));
+  const actions = el("div", "actions");
+  for (const [key, label] of [["saved", "Save"], ["applied", "Applied"]]) {
+    const on = marks[key].has(j.id);
+    const button = el("button", "", label);
+    button.setAttribute("aria-pressed", String(on));
+    button.onclick = () => {
+      on ? marks[key].delete(j.id) : marks[key].add(j.id);
+      localStorage.setItem(key, JSON.stringify([...marks[key]]));
+      render();
+    };
+    actions.append(button);
+  }
+  const people = el("a", "people", "Find people");
+  people.href = "https://www.linkedin.com/search/results/people/?keywords=" + encodeURIComponent(j.c + " engineering recruiter");
+  const link = el("a", "apply", "Apply →");
+  link.href = j.u;
+  for (const a of [people, link]) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+  actions.append(people, link);
+  row.append(el("div", "avatar", j.c.charAt(0).toUpperCase()), info, actions);
+  return row;
+}
+
+const counts = new Map();
+for (const j of jobs) counts.set(j.c, (counts.get(j.c) || 0) + 1);
+for (const name of [...counts.keys()].sort((a, b) => a.localeCompare(b))) {
+  const option = el("option", "", name + " (" + counts.get(name) + ")");
+  option.value = name;
+  $("company").append(option);
+}
+
+let show = "";
+
+function render() {
+  const q = $("q").value.trim().toLowerCase();
+  const region = $("region").value, role = $("role").value, years = $("years").value, company = $("company").value;
+  const found = jobs.filter((j) =>
+    (!q || (j.c + " " + j.t + " " + j.l).toLowerCase().includes(q)) &&
+    (!region || j.r === region) &&
+    (!company || j.c === company) &&
+    (role === "" || j.k === Number(role)) &&
+    (!years || j.y === null || j.y <= Number(years)) &&
+    (!show || (show === "new" ? j.n : show === "posts" ? j.p : marks[show].has(j.id))));
+  $("count").textContent = found.length + " of " + jobs.length + " openings";
+  $("list").replaceChildren(...found.slice(0, limit).map(card));
+  if (!found.length) $("list").append(el("div", "empty", "No openings match these filters."));
+  $("more").hidden = found.length <= limit;
+}
+
+const FIELDS = ["q", "company", "region", "role", "years"];
+for (const id of FIELDS) $(id).addEventListener("input", () => { limit = PAGE; render(); });
+function setTab(value) {
+  show = value;
+  for (const b of $("tabs").children) b.setAttribute("aria-pressed", String(b.dataset.show === value));
+  limit = PAGE;
+  render();
+}
+for (const b of $("tabs").children) b.onclick = () => setTab(b.dataset.show);
+$("reset").onclick = () => { for (const id of FIELDS) $(id).value = ""; setTab(""); };
+$("more").onclick = () => { limit += PAGE; render(); };
+render();
+</script>
 </body>
 </html>

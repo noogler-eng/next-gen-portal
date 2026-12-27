@@ -1,0 +1,408 @@
+{
+ "repo": "https://github.com/noogler-eng/stack-s",
+ "branch": "main",
+ "topics": [
+  {
+   "area": "ai",
+   "title": "AI and agents",
+   "path": "ai/notes.md",
+   "overview": true
+  },
+  {
+   "area": "backend",
+   "title": "Backend",
+   "path": "backend/notes.md",
+   "overview": true
+  },
+  {
+   "area": "cloud",
+   "title": "Cloud and DevOps",
+   "path": "cloud/notes.md",
+   "overview": true
+  },
+  {
+   "area": "dsa",
+   "title": "DSA",
+   "path": "dsa/notes.md",
+   "overview": true
+  },
+  {
+   "area": "engineering",
+   "title": "Engineering: the day-to-day work",
+   "path": "engineering/notes.md",
+   "overview": true
+  },
+  {
+   "area": "mobile",
+   "title": "Mobile",
+   "path": "mobile/notes.md",
+   "overview": true
+  },
+  {
+   "area": "must-know",
+   "title": "Must know: SDE-1 on one page",
+   "path": "must-know/notes.md",
+   "overview": true
+  },
+  {
+   "area": "projects",
+   "title": "Projects",
+   "path": "projects/notes.md",
+   "overview": true
+  },
+  {
+   "area": "ai",
+   "title": "Claude: building with it",
+   "path": "ai/claude/notes.md",
+   "overview": false
+  },
+  {
+   "area": "ai",
+   "title": "DeepSeek: cheap API, open weights",
+   "path": "ai/deepseek/notes.md",
+   "overview": false
+  },
+  {
+   "area": "ai",
+   "title": "Google Gemini: how an agentic model works",
+   "path": "ai/google-gemini/notes.md",
+   "overview": false
+  },
+  {
+   "area": "ai",
+   "title": "Agent harness: how an AI agent remembers",
+   "path": "ai/harness/notes.md",
+   "overview": false
+  },
+  {
+   "area": "ai",
+   "title": "Hugging Face: find, run, adapt and host open models",
+   "path": "ai/huggingface/notes.md",
+   "overview": false
+  },
+  {
+   "area": "ai",
+   "title": "LangChain: from one model call to a working agent",
+   "path": "ai/langchain/notes.md",
+   "overview": false
+  },
+  {
+   "area": "ai",
+   "title": "Langfuse: seeing and improving what your LLM app does",
+   "path": "ai/langfuse/notes.md",
+   "overview": false
+  },
+  {
+   "area": "ai",
+   "title": "LangGraph: build agents as graphs",
+   "path": "ai/langgraph/notes.md",
+   "overview": false
+  },
+  {
+   "area": "ai",
+   "title": "n8n: workflows and AI automation",
+   "path": "ai/n8n/notes.md",
+   "overview": false
+  },
+  {
+   "area": "ai",
+   "title": "OpenAI API platform: how to build with it",
+   "path": "ai/openai/notes.md",
+   "overview": false
+  },
+  {
+   "area": "ai",
+   "title": "Voice AI: how to build an agent you can talk to",
+   "path": "ai/voice-ai/notes.md",
+   "overview": false
+  },
+  {
+   "area": "backend",
+   "title": "Design discussions: how to hold one as an SDE-1",
+   "path": "backend/design-discussions/notes.md",
+   "overview": false
+  },
+  {
+   "area": "backend",
+   "title": "Backend gaps: what your list still needed",
+   "path": "backend/extra-topics/notes.md",
+   "overview": false
+  },
+  {
+   "area": "backend",
+   "title": "Firebase: how it works, with one app",
+   "path": "backend/firebase/notes.md",
+   "overview": false
+  },
+  {
+   "area": "backend",
+   "title": "Full stack: how real systems work",
+   "path": "backend/fundamentals/notes.md",
+   "overview": false
+  },
+  {
+   "area": "backend",
+   "title": "Kafka deep dive: pub/sub, queues and the log",
+   "path": "backend/kafka/notes.md",
+   "overview": false
+  },
+  {
+   "area": "backend",
+   "title": "Monitoring: from first metric to alerts",
+   "path": "backend/monitoring/notes.md",
+   "overview": false
+  },
+  {
+   "area": "backend",
+   "title": "Next.js with PostgreSQL and Prisma: one app, end to end",
+   "path": "backend/nextjs-prisma/notes.md",
+   "overview": false
+  },
+  {
+   "area": "backend",
+   "title": "Redis deep dive",
+   "path": "backend/redis/notes.md",
+   "overview": false
+  },
+  {
+   "area": "backend",
+   "title": "Scaling: latency, throughput, concurrency and AI serving",
+   "path": "backend/scaling/notes.md",
+   "overview": false
+  },
+  {
+   "area": "backend",
+   "title": "Supabase: how it is designed",
+   "path": "backend/supabase/notes.md",
+   "overview": false
+  },
+  {
+   "area": "backend",
+   "title": "System design: how real applications are built",
+   "path": "backend/system-design/notes.md",
+   "overview": false
+  },
+  {
+   "area": "cloud",
+   "title": "AWS: the parts an SDE-1 meets, and one app built from them",
+   "path": "cloud/aws/notes.md",
+   "overview": false
+  },
+  {
+   "area": "cloud",
+   "title": "Deploying applications: from git push to a live, logged-in app",
+   "path": "cloud/deployment/notes.md",
+   "overview": false
+  },
+  {
+   "area": "cloud",
+   "title": "Docker: pack it once, run it anywhere",
+   "path": "cloud/docker/notes.md",
+   "overview": false
+  },
+  {
+   "area": "cloud",
+   "title": "Kubernetes: keeping your containers running",
+   "path": "cloud/kubernetes/notes.md",
+   "overview": false
+  },
+  {
+   "area": "cloud",
+   "title": "Terraform and OpenTofu: infrastructure as code",
+   "path": "cloud/terraform/notes.md",
+   "overview": false
+  },
+  {
+   "area": "cloud",
+   "title": "Vault: secrets management and security",
+   "path": "cloud/vault/notes.md",
+   "overview": false
+  },
+  {
+   "area": "dsa",
+   "title": "01. Basics and complexity",
+   "path": "dsa/01-basics/notes.md",
+   "overview": false
+  },
+  {
+   "area": "dsa",
+   "title": "02. Sorting",
+   "path": "dsa/02-sorting/notes.md",
+   "overview": false
+  },
+  {
+   "area": "dsa",
+   "title": "03. Arrays",
+   "path": "dsa/03-arrays/notes.md",
+   "overview": false
+  },
+  {
+   "area": "dsa",
+   "title": "04. Binary search",
+   "path": "dsa/04-binary-search/notes.md",
+   "overview": false
+  },
+  {
+   "area": "dsa",
+   "title": "05. Strings",
+   "path": "dsa/05-strings/notes.md",
+   "overview": false
+  },
+  {
+   "area": "dsa",
+   "title": "06. Recursion and backtracking",
+   "path": "dsa/06-recursion/notes.md",
+   "overview": false
+  },
+  {
+   "area": "dsa",
+   "title": "07. Linked list",
+   "path": "dsa/07-linked-list/notes.md",
+   "overview": false
+  },
+  {
+   "area": "dsa",
+   "title": "08. Bit manipulation",
+   "path": "dsa/08-bit-manipulation/notes.md",
+   "overview": false
+  },
+  {
+   "area": "dsa",
+   "title": "09. Stack and queue",
+   "path": "dsa/09-stack-queue/notes.md",
+   "overview": false
+  },
+  {
+   "area": "dsa",
+   "title": "10. Sliding window and two pointers",
+   "path": "dsa/10-sliding-window/notes.md",
+   "overview": false
+  },
+  {
+   "area": "dsa",
+   "title": "11. Heaps (priority queues)",
+   "path": "dsa/11-heaps/notes.md",
+   "overview": false
+  },
+  {
+   "area": "dsa",
+   "title": "12. Greedy",
+   "path": "dsa/12-greedy/notes.md",
+   "overview": false
+  },
+  {
+   "area": "dsa",
+   "title": "13. Binary trees",
+   "path": "dsa/13-binary-trees/notes.md",
+   "overview": false
+  },
+  {
+   "area": "dsa",
+   "title": "14. Binary search trees (BST)",
+   "path": "dsa/14-bst/notes.md",
+   "overview": false
+  },
+  {
+   "area": "dsa",
+   "title": "15. Graphs",
+   "path": "dsa/15-graphs/notes.md",
+   "overview": false
+  },
+  {
+   "area": "dsa",
+   "title": "16. Dynamic programming (DP)",
+   "path": "dsa/16-dp/notes.md",
+   "overview": false
+  },
+  {
+   "area": "dsa",
+   "title": "17. Tries (prefix trees)",
+   "path": "dsa/17-tries/notes.md",
+   "overview": false
+  },
+  {
+   "area": "dsa",
+   "title": "18. Advanced strings",
+   "path": "dsa/18-advanced-strings/notes.md",
+   "overview": false
+  },
+  {
+   "area": "engineering",
+   "title": "Code review: giving and receiving",
+   "path": "engineering/code-review/notes.md",
+   "overview": false
+  },
+  {
+   "area": "engineering",
+   "title": "Debugging: a method",
+   "path": "engineering/debugging/notes.md",
+   "overview": false
+  },
+  {
+   "area": "engineering",
+   "title": "Estimating and breaking down tasks",
+   "path": "engineering/estimating/notes.md",
+   "overview": false
+  },
+  {
+   "area": "engineering",
+   "title": "Git: daily work and fixing mistakes",
+   "path": "engineering/git/notes.md",
+   "overview": false
+  },
+  {
+   "area": "engineering",
+   "title": "Production incidents and postmortems",
+   "path": "engineering/incidents/notes.md",
+   "overview": false
+  },
+  {
+   "area": "engineering",
+   "title": "Reading a codebase",
+   "path": "engineering/reading-a-codebase/notes.md",
+   "overview": false
+  },
+  {
+   "area": "engineering",
+   "title": "Design docs and updates",
+   "path": "engineering/writing/notes.md",
+   "overview": false
+  },
+  {
+   "area": "mobile",
+   "title": "Mobile decisions: how a senior chooses",
+   "path": "mobile/decisions/notes.md",
+   "overview": false
+  },
+  {
+   "area": "mobile",
+   "title": "Machine coding rounds in React Native",
+   "path": "mobile/machine-coding/notes.md",
+   "overview": false
+  },
+  {
+   "area": "mobile",
+   "title": "Project-based learning: build Sprout, a mutual fund app",
+   "path": "mobile/projectbasedlearning/notes.md",
+   "overview": false
+  },
+  {
+   "area": "mobile",
+   "title": "React Native: how it works, with code",
+   "path": "mobile/react-native/notes.md",
+   "overview": false
+  },
+  {
+   "area": "projects",
+   "title": "Paper brokerage: one small app, four stages",
+   "path": "projects/brokerage/notes.md",
+   "overview": false
+  },
+  {
+   "area": "projects",
+   "title": "Machine coding rounds",
+   "path": "projects/machine-coding/notes.md",
+   "overview": false
+  }
+ ]
+}

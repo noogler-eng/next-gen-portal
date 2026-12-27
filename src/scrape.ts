@@ -1,11 +1,10 @@
 import * as fs from "fs";
 import * as path from "path";
 import * as cheerio from "cheerio";
-import { CompanyConfig, Job, WatchItem } from "./interfaces";
+import { CompanyConfig, Job, Notes, WatchItem } from "./interfaces";
 import {
   MAX_MIN_YEARS,
   classifyLocation,
-  escapeHtml,
   escapeMd,
   isTargetTitle,
   minYearsRequired,
@@ -13,6 +12,8 @@ import {
   safeUrl,
   stripHtml,
 } from "./filters";
+import { renderDashboard } from "./dashboard";
+import { fetchHiringPosts } from "./posts";
 
 const ROOT_DIR = process.cwd();
 const COMPANIES_PATH = path.join(ROOT_DIR, "data", "companies.json");
@@ -21,6 +22,12 @@ const README_PATH = path.join(ROOT_DIR, "README.md");
 const HTML_PATH = path.join(ROOT_DIR, "index.html");
 const WATCHLIST_PATH = path.join(ROOT_DIR, "data", "watchlist.json");
 const failedBoards: string[] = [];
+const NOTES_PATH = path.join(ROOT_DIR, "data", "notes.json");
+const PARALLEL = 10;
+const ATTEMPTS = 3;
+const MAX_FAILED_SHARE = 0.3;
+const LAST_JOBS_PATH = path.join(ROOT_DIR, "data", "jobs.json");
+const README_ROWS = 200;
 
 // Helper: Resolve relative URLs
 function resolveUrl(baseUrl: string, relativeUrl: string): string {
@@ -34,14 +41,22 @@ function resolveUrl(baseUrl: string, relativeUrl: string): string {
 }
 
 async function getJson<T>(company: string, url: string): Promise<T | null> {
-  try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return (await res.json()) as T;
-  } catch (e) {
-    console.error(`Error fetching ${company}:`, e);
-    failedBoards.push(company);
-    return null;
+  for (let attempt = 1; ; attempt++) {
+    let retry = true;
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+      if (res.ok) return (await res.json()) as T;
+      // A missing board stays missing; only rate limits and server errors pass
+      retry = res.status === 429 || res.status >= 500;
+      throw new Error(`HTTP ${res.status}`);
+    } catch (e) {
+      if (!retry || attempt === ATTEMPTS) {
+        console.error(`Error fetching ${company}:`, (e as Error).message);
+        failedBoards.push(company);
+        return null;
+      }
+      await new Promise((resolve) => setTimeout(resolve, attempt * 5_000));
+    }
   }
 }
 
@@ -84,6 +99,7 @@ async function fetchLeverJobs(
       p.categories?.location ||
       "Unspecified",
     jobType: p.categories?.commitment || "Full-time",
+    workplace: p.workplaceType,
     description: [
       p.descriptionPlain,
       ...(p.lists ?? []).map((l: any) => stripHtml(l.content || "")),
@@ -114,8 +130,30 @@ async function fetchAshbyJobs(
         .filter(Boolean)
         .join(", "),
       jobType: j.workplaceType || (j.isRemote ? "Remote" : "Full-time"),
+      workplace: j.workplaceType || (j.isRemote ? "Remote" : ""),
       description: j.descriptionPlain || "",
     }));
+}
+
+// 2c. Workable API Scraper
+async function fetchWorkableJobs(
+  company: string,
+  identifier: string,
+): Promise<Job[]> {
+  const data = await getJson<{ jobs: any[] }>(
+    company,
+    `https://apply.workable.com/api/v1/widget/accounts/${identifier}?details=true`,
+  );
+  return (data?.jobs ?? []).map((j: any) => ({
+    id: `workable-${identifier}-${j.shortcode}`,
+    company,
+    title: j.title,
+    url: j.url,
+    location: [j.city, j.country].filter(Boolean).join(", ") || "Unspecified",
+    jobType: j.employment_type || "Full-time",
+    workplace: j.telecommuting ? "Remote" : "",
+    description: stripHtml(j.description || ""),
+  }));
 }
 
 // 3. HTML Scraper: only counts links that look like an individual job posting
@@ -187,35 +225,61 @@ async function run() {
     }
   }
 
-  let allJobs: Job[] = [];
+  const allJobs: Job[] = [];
+  const queue = [...companies];
+  let fetched = 0;
 
-  for (const c of companies) {
-    console.log(`Checking ${c.name} (${c.type})...`);
-    if (c.type === "greenhouse" && c.identifier) {
-      allJobs.push(...(await fetchGreenhouseJobs(c.name, c.identifier)));
-    } else if (c.type === "ashby" && c.identifier) {
-      allJobs.push(...(await fetchAshbyJobs(c.name, c.identifier)));
-    } else if (c.type === "lever" && c.identifier) {
-      allJobs.push(...(await fetchLeverJobs(c.name, c.identifier)));
-    } else if (c.type === "html" && c.url) {
-      allJobs.push(...(await fetchHtmlJobs(c.name, c.url)));
+  async function worker() {
+    for (let c = queue.shift(); c; c = queue.shift()) {
+      let jobs: Job[] = [];
+      if (c.type === "greenhouse" && c.identifier) {
+        jobs = await fetchGreenhouseJobs(c.name, c.identifier);
+      } else if (c.type === "ashby" && c.identifier) {
+        jobs = await fetchAshbyJobs(c.name, c.identifier);
+      } else if (c.type === "workable" && c.identifier) {
+        jobs = await fetchWorkableJobs(c.name, c.identifier);
+      } else if (c.type === "lever" && c.identifier) {
+        jobs = await fetchLeverJobs(c.name, c.identifier);
+      } else if (c.type === "html" && c.url) {
+        jobs = await fetchHtmlJobs(c.name, c.url);
+      }
+      fetched += jobs.length;
+      // Drop other titles right away so thousands of descriptions aren't kept
+      allJobs.push(...jobs.filter((j) => isTargetTitle(j.title)));
     }
+  }
+  await Promise.all(Array.from({ length: PARALLEL }, worker));
+
+  allJobs.push(
+    ...(await fetchHiringPosts(getJson)),
+  );
+
+  // Many failures at once means the run can't be trusted
+  if (failedBoards.length > companies.length * MAX_FAILED_SHARE) {
+    console.error(`${failedBoards.length} boards failed; leaving files unchanged.`);
+    process.exit(1);
   }
 
   // Nothing fetched at all usually means a network problem: keep the old dashboard
-  if (allJobs.length === 0) {
+  if (fetched === 0) {
     console.error("No jobs fetched from any board; leaving files unchanged.");
     process.exit(1);
   }
 
   const matched: Job[] = [];
   for (const job of allJobs) {
-    if (!isTargetTitle(job.title) || !safeUrl(job.url)) continue;
-    const eligibility = classifyLocation(job.location ?? "");
+    if (!safeUrl(job.url)) continue;
+    const eligibility = classifyLocation(job.location ?? "", job.workplace);
     if (!eligibility) continue;
     const minYears = minYearsRequired(job.description ?? "");
     if (minYears !== null && minYears > MAX_MIN_YEARS) continue;
-    matched.push({ ...job, eligibility, minYears });
+    matched.push({ ...job, eligibility, minYears, description: undefined });
+  }
+
+  // A board that failed today keeps the roles it had last time
+  if (fs.existsSync(LAST_JOBS_PATH)) {
+    const last: Job[] = JSON.parse(fs.readFileSync(LAST_JOBS_PATH, "utf-8"));
+    matched.push(...last.filter((j) => failedBoards.includes(j.company)));
   }
 
   const uniqueJobs = Array.from(
@@ -239,25 +303,30 @@ async function run() {
     "utf-8",
   );
 
+  fs.writeFileSync(LAST_JOBS_PATH, JSON.stringify(processedJobs), "utf-8");
+
   // 1. Build README.md Dashboard
   let md = `# 🎯 Personal Automated Career Portal\n\n`;
   md += `> Live aggregator powered by GitHub Actions, TypeScript, ATS APIs, YC & Paginated Scrapers.\n\n`;
   md += `**Last Checked:** \`${new Date().toUTCString()}\`  \n`;
   md += `**Active Positions Found:** \`${processedJobs.length}\`\n\n`;
   md += `---\n\n`;
-  md += `Filtered for React Native, software and forward deployed roles that are in India or open remotely, asking for at most ${MAX_MIN_YEARS} years. "Experience" is read automatically from the posting, so confirm it there.\n\n`;
+  md += `Filtered for React Native, software and forward deployed roles in India (office or remote) or remote elsewhere, asking for at most ${MAX_MIN_YEARS} years. "Experience" is read automatically from the posting, so confirm it there.\n\n`;
   md += `| Status | Company | Role / Title | Location | Eligibility | Experience | Direct Apply |\n`;
   md += `| :---: | :--- | :--- | :--- | :---: | :---: | :---: |\n`;
 
   if (processedJobs.length === 0) {
     md += `| — | No matching roles found at this moment. Check back tomorrow! | — | — | — | — | — |\n`;
   } else {
-    for (const job of processedJobs) {
+    for (const job of processedJobs.slice(0, README_ROWS)) {
       const badge = job.isNew ? "🔥 **NEW**" : "✅ Active";
       md += `| ${badge} | **${escapeMd(job.company)}** | ${escapeMd(job.title)} | ${escapeMd(job.location ?? "")} | ${job.eligibility} | ${experienceLabel(job)} | [Apply](${safeUrl(job.url)}) |\n`;
     }
   }
 
+  if (processedJobs.length > README_ROWS) {
+    md += `\nShowing the first ${README_ROWS}. Open \`index.html\` to filter all ${processedJobs.length}.\n`;
+  }
   if (watchlist.length) {
     md += `\n## Check by hand\n\n`;
     for (const w of watchlist) {
@@ -274,116 +343,14 @@ async function run() {
     `README updated successfully with ${processedJobs.length} roles.`,
   );
 
-  // 2. Build Y Combinator ("Work at a Startup") Styled index.html Dashboard
-  const htmlContent = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Startup Job Board | YC-Style Career Portal</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style> body { font-family: 'Inter', sans-serif; } </style>
-</head>
-<body class="bg-[#f6f6ef] text-[#222222] min-h-screen antialiased">
-  
-  <div class="bg-[#f16529] h-1.5 w-full"></div>
-
-  <div class="max-w-6xl mx-auto px-4 py-8">
-    
-    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b border-stone-200 pb-6 mb-6 gap-4">
-      <div class="flex items-center gap-3">
-        <div class="bg-[#f16529] text-white font-bold px-3 py-2 rounded text-lg tracking-wider shadow-sm">YC</div>
-        <div>
-          <h1 class="text-2xl font-bold tracking-tight text-stone-900">Startup Job Board</h1>
-          <p class="text-stone-500 text-xs mt-0.5">Aggregated roles across top startups, YC companies & tech firms</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-3 text-xs text-stone-600 bg-white border border-stone-200 px-3 py-2 rounded-lg shadow-sm">
-        <div>Openings: <span class="font-bold text-stone-900">${processedJobs.length}</span></div>
-        <div class="w-px h-3 bg-stone-200"></div>
-        <div>Updated: <span class="font-mono text-stone-500">${new Date().toISOString().replace("T", " ").substring(0, 16)} UTC</span></div>
-      </div>
-    </header>
-
-    <div class="mb-6">
-      <div class="relative">
-        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-stone-400">🔍</span>
-        <input type="text" id="searchInput" placeholder="Search by company name, role title, or location..." 
-          class="w-full bg-white border border-stone-300 rounded-lg pl-10 pr-4 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:border-[#f16529] focus:ring-1 focus:ring-[#f16529] shadow-sm transition-all">
-      </div>
-    </div>
-
-    <div class="bg-white border border-stone-200 rounded-xl overflow-hidden shadow-sm">
-      <div class="divide-y divide-stone-100" id="jobList">
-        ${
-          processedJobs.length === 0
-            ? `
-          <div class="py-16 text-center text-stone-400 text-sm">
-            No matching openings found at this moment. Check back tomorrow!
-          </div>
-        `
-            : processedJobs
-                .map(
-                  (job) => `
-          <div class="p-4 sm:p-5 hover:bg-stone-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 job-card">
-            
-            <div class="space-y-1.5 flex-1 min-w-0">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">${escapeHtml(job.company)}</span>
-                ${job.isNew ? '<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-orange-50 text-[#f16529] border border-orange-200">NEW</span>' : ""}
-              </div>
-              <div class="text-sm font-medium text-stone-700 job-title">${escapeHtml(job.title)}</div>
-              <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 ${escapeHtml(job.location ?? "")}</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">${escapeHtml(job.jobType ?? "")}</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">${job.eligibility}</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">${experienceLabel(job)}</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="${escapeHtml(safeUrl(job.url))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
-                Apply &rarr;
-              </a>
-            </div>
-
-          </div>
-        `,
-                )
-                .join("")
-        }
-      </div>
-    </div>
-
-    <footer class="mt-10 text-center text-xs text-stone-400">
-      Automated Startup Job Portal &bull; India & remote roles, early career
-    </footer>
-
-  </div>
-
-  <script>
-    const searchInput = document.getElementById('searchInput');
-    const jobCards = document.querySelectorAll('.job-card');
-
-    searchInput.addEventListener('input', (e) => {
-      const term = e.target.value.toLowerCase();
-      jobCards.forEach(card => {
-        const company = card.querySelector('.company-name').textContent.toLowerCase();
-        const title = card.querySelector('.job-title').textContent.toLowerCase();
-        const location = card.querySelector('.location-text').textContent.toLowerCase();
-        if (company.includes(term) || title.includes(term) || location.includes(term)) {
-          card.style.display = '';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    });
-  </script>
-</body>
-</html>`;
+  // 2. Build the filterable index.html dashboard
+  const htmlContent = renderDashboard(
+    processedJobs,
+    new Date().toUTCString(),
+    fs.existsSync(NOTES_PATH)
+      ? (JSON.parse(fs.readFileSync(NOTES_PATH, "utf-8")) as Notes)
+      : null,
+  );
 
   fs.writeFileSync(HTML_PATH, htmlContent, "utf-8");
   console.log(

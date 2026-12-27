@@ -8,17 +8,27 @@ const EXCLUDE_TITLE =
 
 const INDIA =
   /\b(india|bengaluru|bangalore|hyderabad|pune|mumbai|delhi|gurgaon|gurugram|noida|chennai)\b/i;
-const WORLDWIDE = /\b(worldwide|anywhere|global|everywhere|apac)\b/i;
+const WORLDWIDE = /\b(worldwide|anywhere(?!\s+in\s+(?!the\s+world))|global|everywhere|apac)\b/i;
+const EUROPE =
+  /\b(europe|european|emea|eu|uk|united kingdom|london|england|scotland|ireland|dublin|germany|berlin|munich|hamburg|france|paris|netherlands|amsterdam|spain|barcelona|madrid|portugal|lisbon|italy|poland|warsaw|sweden|stockholm|denmark|copenhagen|norway|finland|helsinki|estonia|tallinn|switzerland|zurich|austria|vienna|belgium|lithuania|romania|czech|prague)\b/i;
+const REMOTE = /\b(remote|home[\s-]?based|anywhere|worldwide)\b/i;
 const BARE_REMOTE = /^\s*(fully\s+|100%\s+)?remote\s*$/i;
 
 export function isTargetTitle(title: string): boolean {
   return TARGET_TITLE.test(title) && !EXCLUDE_TITLE.test(title);
 }
 
-// null means the role is not open to someone in India, as far as the location says
-export function classifyLocation(location: string): string | null {
+// Office and hybrid roles count only in India; everywhere else must be remote.
+// null drops the role.
+export function classifyLocation(
+  location: string,
+  workplace = "",
+): string | null {
   if (INDIA.test(location)) return "India";
+  if (/hybrid|on[\s-]?site/i.test(`${workplace} ${location}`)) return null;
+  if (!/remote/i.test(workplace) && !REMOTE.test(location)) return null;
   if (WORLDWIDE.test(location)) return "Worldwide/APAC";
+  if (EUROPE.test(location)) return "Europe/UK remote: check India";
   if (BARE_REMOTE.test(location)) return "Remote: check country";
   return null;
 }
