@@ -2,7 +2,7 @@
 
 > Live aggregator powered by GitHub Actions, TypeScript, ATS APIs, YC & Paginated Scrapers.
 
-**Last Checked:** `Sun, 27 Dec 2026 06:42:19 GMT`  
+**Last Checked:** `Sun, 27 Dec 2026 15:15:26 GMT`  
 **Active Positions Found:** `500`
 
 ---
@@ -219,6 +219,8 @@ Showing the first 200. Open `index.html` to filter all 500.
 - [BigBinary](https://www.bigbinary.com/careers/react-native-engineer): React Native, 1+ year; reported as not hiring on 27 Dec 2026
 - [Zuddl](https://zuddl.keka.com/careers): India software engineer role asks for 3+ years; watch for junior openings
 - [Wellfound React Native](https://wellfound.com/role/r/react-native): Job board that cannot be scraped here
+
+> Could not read: Lattice, Kardfinancialinc, Kaleo, Itftherapeutics, Imafinancialgroup, Iftother, Humansignal, Heygen, Heritageholdings, Healthverity, Gradientai, Headlandsresearch, Granum, Fortrobotics, Fortitudegroupholdingsllc, Focalsystems, Fleetio, Evergreennephrology, Everchron, Equummedical
 
 
 ---  
