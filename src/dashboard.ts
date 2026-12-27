@@ -39,12 +39,12 @@ function renderPrep(notes: Notes | null): string {
     .map((area) => {
       const topics = notes.topics.filter((t) => t.area === area);
       if (!topics.length) return "";
-      return `<details><summary>${AREA_NAMES[area]} <span class="mute">${topics.length}</span></summary>${topics
+      return `<div class="panel"><h3>${AREA_NAMES[area]} <span class="mute">${topics.length}</span></h3>${topics
         .map((t) => link(t.path, t.overview ? "Overview" : t.title))
-        .join("")}</details>`;
+        .join("")}</div>`;
     })
     .join("");
-  return `<section class="prep"><h2>Interview prep</h2><div class="mute">Opens your notes on GitHub. Sign in there if the repository is private.</div>${areas}</section>`;
+  return `<section class="prep"><h2>Interview prep</h2><div class="mute">Opens your notes on GitHub. Sign in there if the repository is private.</div><div class="grid">${areas}</div></section>`;
 }
 
 export function renderDashboard(
@@ -125,6 +125,24 @@ h2{font-size:17px;margin:22px 0 4px}
 .group[open] summary::after{content:"\\25B4"}
 .group .job{background:var(--bg)}
 .avatar{width:32px;height:32px;font-size:14px}
+main{max-width:1080px}
+#nav{display:flex;gap:4px;margin:18px 0 4px;border-bottom:1px solid var(--line)}
+#nav button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 14px;color:var(--mute);font-weight:600}
+#nav button[aria-pressed="true"]{border-bottom-color:var(--accent);color:var(--ink);background:none}
+.stats{grid-template-columns:repeat(4,1fr);margin:14px 0}
+.stat{padding:10px 14px}
+.stat b{font-size:20px}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px}
+.panel h2,.panel h3{margin:0 0 6px;font-size:15px}
+.panel a{display:block;padding:5px 0;text-decoration:none;border-top:1px solid var(--line)}
+.panel a:hover{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:4px}
+.grid .panel{max-height:320px;overflow:auto}
+.group .name strong,.group .name .mute{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.group summary{list-style:none}
+.group summary::-webkit-details-marker{display:none}
+.group:hover{border-color:var(--accent)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -132,17 +150,18 @@ h2{font-size:17px;margin:22px 0 4px}
 <main>
 <h1>Career Portal</h1>
 <div class="mute">Updated ${escapeHtml(updated)}. India (office or remote) and remote roles elsewhere. Confirm eligibility and experience on each posting.</div>
+<nav id="nav">
+<button data-view="jobs" aria-pressed="true">Jobs</button>
+<button data-view="prep" aria-pressed="false">Interview prep</button>
+<button data-view="linkedin" aria-pressed="false">LinkedIn</button>
+</nav>
+<section data-panel="jobs">
 <div class="stats">
 <div class="stat"><b>${data.length}</b><span class="mute">Openings</span></div>
 <div class="stat"><b>${new Set(data.map((j) => j.c)).size}</b><span class="mute">Companies</span></div>
 <div class="stat"><b>${data.filter((j) => j.r === "India").length}</b><span class="mute">In India</span></div>
 <div class="stat"><b>${data.filter((j) => j.n).length}</b><span class="mute">New today</span></div>
 </div>
-<details><summary>Find hiring posts and people on LinkedIn</summary>
-${LINKEDIN_SEARCHES.map(([label, url]) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`).join("")}
-</details>
-${renderPrep(notes)}
-<h2>Openings</h2>
 <div class="bar">
 <input id="q" type="search" placeholder="Search company, title or location" aria-label="Search">
 <div class="tabs" id="tabs">
@@ -163,6 +182,13 @@ ${renderPrep(notes)}
 <p class="mute" id="count" aria-live="polite"></p>
 <div id="list"></div>
 <button id="more">Show more companies</button>
+</section>
+<section data-panel="linkedin" hidden>
+<div class="panel"><h2>Hiring posts and people</h2><div class="mute">Each opens a LinkedIn search in a new tab.</div>
+${LINKEDIN_SEARCHES.map(([label, url]) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`).join("")}
+</div>
+</section>
+<section data-panel="prep" hidden>${renderPrep(notes)}</section>
 </main>
 <script id="data" type="application/json">${json}</script>
 <script>
@@ -214,7 +240,14 @@ function group(name, list) {
   box.open = opened.has(name);
   const head = el("summary");
   const fresh = list.filter((j) => j.n).length;
-  head.append(el("span", "avatar", name.charAt(0).toUpperCase()), el("span", "name", name));
+  const label = el("span", "name");
+  const places = [...new Set(list.map((j) => j.r))].join(", ");
+  label.append(el("strong", "", name), el("span", "mute", list[0].t + " \u00b7 " + places));
+  const avatar = el("span", "avatar", name.charAt(0).toUpperCase());
+  const hue = [...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 0);
+  avatar.style.background = "hsl(" + hue + " 45% 20%)";
+  avatar.style.color = "hsl(" + hue + " 85% 75%)";
+  head.append(avatar, label);
   if (fresh) head.append(el("span", "tag new", fresh + " new"));
   head.append(el("span", "tag", list.length + (list.length === 1 ? " role" : " roles")));
   box.append(head);
@@ -267,6 +300,10 @@ function setTab(value) {
 }
 for (const b of $("tabs").children) b.onclick = () => setTab(b.dataset.show);
 $("reset").onclick = () => { for (const id of FIELDS) $(id).value = ""; setTab(""); };
+for (const b of $("nav").children) b.onclick = () => {
+  for (const other of $("nav").children) other.setAttribute("aria-pressed", String(other === b));
+  for (const panel of document.querySelectorAll("[data-panel]")) panel.hidden = panel.dataset.panel !== b.dataset.view;
+};
 $("more").onclick = () => { limit += PAGE; render(); };
 render();
 </script>

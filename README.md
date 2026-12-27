@@ -2,8 +2,8 @@
 
 > Live aggregator powered by GitHub Actions, TypeScript, ATS APIs, YC & Paginated Scrapers.
 
-**Last Checked:** `Sun, 27 Dec 2026 06:31:21 GMT`  
-**Active Positions Found:** `507`
+**Last Checked:** `Sun, 27 Dec 2026 06:42:19 GMT`  
+**Active Positions Found:** `500`
 
 ---
 
@@ -25,7 +25,6 @@ Filtered for React Native, software and forward deployed roles in India (office 
 | ✅ Active | **Reacher** | Mobile Consumer Engineer | Remote | Remote: check country | Years not stated | [Apply](https://jobs.ashbyhq.com/reacher/feee83b1-5b0d-44ce-b978-aef18ba6d4a8) |
 | ✅ Active | **Bjakcareer** | Mobile Application Developer  | Sweden | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/bjakcareer/38dc6aab-6c1c-4641-86da-cf6b9b68fd29) |
 | ✅ Active | **ElevenLabs** | Mobile Engineer - ElevenMusic | Remote, Croatia, Hungary, Switzerland, Poland, United Kingdom | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/ElevenLabs/1b90a2b2-1352-458d-b2b7-3900f6e02df5) |
-| ✅ Active | **Perry Street Software** | Senior Ruby Developer; Senior Mobile Developer \| Remote (EU/LatAm/US) \| Full-time \| https://www.perrystreet.com/careers | Senior Ruby Developer; Senior Mobile Developer, Remote (EU/LatAm/US), Full-time, https://www.perrystreet.com/careers | Europe/UK remote: check India | Years not stated | [Apply](https://news.ycombinator.com/item?id=50733390) |
 | ✅ Active | **Bjakcareer** | Mobile Developer - AI Finance Agent | Sweden; Netherlands | Europe/UK remote: check India | 3+ yrs | [Apply](https://jobs.ashbyhq.com/bjakcareer/a351004b-d5ef-47a9-9d7f-b93d5ccbc1f3) |
 | ✅ Active | **HackerRank** | Forward Deployed Engineer | Hybrid in Bengaluru, India | India | Years not stated | [Apply](https://job-boards.greenhouse.io/hackerrank/jobs/7461142) |
 | ✅ Active | **HighRadius** | Forward Deployed Engineer (AP) | Hyderabad, Telangana, India | India | 2+ yrs | [Apply](https://www.highradius.com/about/careers-list/?gh_jid=7601743003) |
@@ -131,7 +130,6 @@ Filtered for React Native, software and forward deployed roles in India (office 
 | ✅ Active | **Monumentsoftwareinc** | Full-Stack Software Engineer | Remote | Remote: check country | 3+ yrs | [Apply](https://job-boards.greenhouse.io/monumentsoftwareinc/jobs/4959710007) |
 | ✅ Active | **Affinipay1** | Full-Stack Software Engineer  | Remote - Czech Republic | Europe/UK remote: check India | Years not stated | [Apply](https://www.8am.com/openings/?gh_jid=4663446006) |
 | ✅ Active | **Affirm** | Software Engineer II, Full stack (Open Banking) | Remote UK | Europe/UK remote: check India | Years not stated | [Apply](https://job-boards.greenhouse.io/affirm/jobs/8197543003) |
-| ✅ Active | **Akademeia Technologies** | Senior Full-Stack Engineer (React, TypeScript, Supabase) \| Remote (Americas or Europe) \| Part-time contract, 10-15 hrs/week | Senior Full-Stack Engineer (React, TypeScript, Supabase), Remote (Americas or Europe), Part-time contract, 10-15 hrs/wee | Europe/UK remote: check India | Years not stated | [Apply](https://news.ycombinator.com/item?id=50779805) |
 | ✅ Active | **Amplemarket** | Frontend Software Engineer | Remote, EMEA/LATAM | Europe/UK remote: check India | Years not stated | [Apply](https://job-boards.eu.greenhouse.io/amplemarket/jobs/4488062101) |
 | ✅ Active | **Amplemarket** | Fullstack Software Engineer | Remote, EMEA/LATAM | Europe/UK remote: check India | Years not stated | [Apply](https://job-boards.eu.greenhouse.io/amplemarket/jobs/4066973101) |
 | ✅ Active | **Circuithub** | Software Engineer, Front End &amp; Design | Remote, London, UK, Cambridge, UK | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/circuithub/ea459f68-ffa5-43ba-a988-89ce823f4091) |
@@ -211,8 +209,10 @@ Filtered for React Native, software and forward deployed roles in India (office 
 | ✅ Active | **Gleanwork** | Software Engineer - Support Tools  | Bangalore, India | India | 2+ yrs | [Apply](https://job-boards.greenhouse.io/gleanwork/jobs/4536272005) |
 | ✅ Active | **Gohighlevel** | Product Solution Engineer | India | India | 2+ yrs | [Apply](https://jobs.lever.co/gohighlevel/01aa8ff3-d250-40a1-89e2-5341f66f1a36) |
 | ✅ Active | **Gohighlevel** | Software Development Engineer II - CRM | India | India | 2+ yrs | [Apply](https://jobs.lever.co/gohighlevel/92002249-671d-4d08-96b0-e87c1d6082cb) |
+| ✅ Active | **Gravitonresearchcapital** | Application Reliability Engineer | Gurugram, Haryana, India | India | 2+ yrs | [Apply](https://job-boards.greenhouse.io/gravitonresearchcapital/jobs/8781321002) |
+| ✅ Active | **Gravitonresearchcapital** | Software Engineer- Python | Gurugram, Haryana, India | India | Years not stated | [Apply](https://job-boards.greenhouse.io/gravitonresearchcapital/jobs/8147013002) |
 
-Showing the first 200. Open `index.html` to filter all 507.
+Showing the first 200. Open `index.html` to filter all 500.
 
 ## Check by hand
 

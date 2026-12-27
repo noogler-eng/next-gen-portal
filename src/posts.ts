@@ -6,6 +6,9 @@ const API = "https://hn.algolia.com/api/v1";
 const ROLES =
   /react[\s-]?native|forward[\s-]?deployed|front[\s-]?end|back[\s-]?end|full[\s-]?stack|software (engineer|developer)|\bSWE\b/i;
 
+const SENIOR = /\b(senior|sr|staff|lead|principal|head|founding)\b/i;
+const JUNIOR = /\b(junior|graduate|new grad|entry|all levels|mid)\b/i;
+
 export async function fetchHiringPosts(
   get: <T>(label: string, url: string) => Promise<T | null>,
 ): Promise<Job[]> {
@@ -31,6 +34,8 @@ export async function fetchHiringPosts(
     const [company, ...rest] = headline.split("|").map((p) => p.trim());
     if (!rest.length || !ROLES.test(text)) continue;
     if (!classifyLocation(rest.join(", "))) continue;
+    // Skip posts advertising only senior roles
+    if (SENIOR.test(headline) && !JUNIOR.test(headline)) continue;
     jobs.push({
       id: `hn-${post.id}`,
       company: company.slice(0, 60),
