@@ -8,7 +8,9 @@ import {
   escapeMd,
   isTargetTitle,
   minYearsRequired,
+  mergeByTitle,
   rank,
+  regionOrder,
   safeUrl,
   stripHtml,
 } from "./filters";
@@ -282,9 +284,13 @@ async function run() {
     matched.push(...last.filter((j) => failedBoards.includes(j.company)));
   }
 
-  const uniqueJobs = Array.from(
-    new Map(matched.map((j) => [j.id, j])).values(),
-  ).sort((x, y) => rank(x) - rank(y) || x.company.localeCompare(y.company));
+  const uniqueJobs = mergeByTitle(matched).sort(
+    (x, y) =>
+      rank(x) - rank(y) ||
+      regionOrder(x) - regionOrder(y) ||
+      (x.minYears ?? 2) - (y.minYears ?? 2) ||
+      x.company.localeCompare(y.company),
+  );
 
   const watchlist: WatchItem[] = fs.existsSync(WATCHLIST_PATH)
     ? JSON.parse(fs.readFileSync(WATCHLIST_PATH, "utf-8"))

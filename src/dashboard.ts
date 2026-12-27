@@ -116,6 +116,15 @@ a.apply{background:var(--accent);color:#fff;text-decoration:none;border-radius:9
 #more{display:block;margin:16px auto}
 h2{font-size:17px;margin:22px 0 4px}
 .prep details{margin-top:8px}
+.group{margin-bottom:8px}
+.group summary{display:flex;align-items:center;gap:12px}
+.group summary .name{flex:1;min-width:0;overflow-wrap:anywhere}
+.group summary .tag{margin:0}
+.group summary::after{content:"\\25BE";color:var(--mute)}
+.group[open] summary{margin-bottom:10px}
+.group[open] summary::after{content:"\\25B4"}
+.group .job{background:var(--bg)}
+.avatar{width:32px;height:32px;font-size:14px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -153,7 +162,7 @@ ${renderPrep(notes)}
 </div>
 <p class="mute" id="count" aria-live="polite"></p>
 <div id="list"></div>
-<button id="more">Show more</button>
+<button id="more">Show more companies</button>
 </main>
 <script id="data" type="application/json">${json}</script>
 <script>
@@ -161,7 +170,8 @@ const jobs = JSON.parse(document.getElementById("data").textContent);
 const $ = (id) => document.getElementById(id);
 function load(key) { try { return new Set(JSON.parse(localStorage.getItem(key)) || []); } catch { return new Set(); } }
 const marks = { saved: load("saved"), applied: load("applied") };
-const PAGE = 100;
+const PAGE = 40;
+const opened = new Set();
 let limit = PAGE;
 
 function el(tag, cls, text) {
@@ -174,7 +184,7 @@ function el(tag, cls, text) {
 function card(j) {
   const row = el("div", "job" + (marks.applied.has(j.id) ? " applied" : ""));
   const info = el("div", "info");
-  info.append(el("div", "title", j.t), el("div", "company", j.c));
+  info.append(el("div", "title", j.t));
   if (j.n) info.append(el("span", "tag new", "NEW"));
   info.append(el("span", "tag", j.l), el("span", "tag", j.r), el("span", "tag", j.y === null ? "Years not stated" : j.y + "+ yrs"));
   const actions = el("div", "actions");
@@ -195,8 +205,24 @@ function card(j) {
   link.href = j.u;
   for (const a of [people, link]) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
   actions.append(people, link);
-  row.append(el("div", "avatar", j.c.charAt(0).toUpperCase()), info, actions);
+  row.append(info, actions);
   return row;
+}
+
+function group(name, list) {
+  const box = el("details", "group");
+  box.open = opened.has(name);
+  const head = el("summary");
+  const fresh = list.filter((j) => j.n).length;
+  head.append(el("span", "avatar", name.charAt(0).toUpperCase()), el("span", "name", name));
+  if (fresh) head.append(el("span", "tag new", fresh + " new"));
+  head.append(el("span", "tag", list.length + (list.length === 1 ? " role" : " roles")));
+  box.append(head);
+  // Cards are built only when a company is opened, which keeps the page light
+  const fill = () => { if (box.open && box.children.length === 1) box.append(...list.map(card)); };
+  box.addEventListener("toggle", () => { box.open ? opened.add(name) : opened.delete(name); fill(); });
+  fill();
+  return box;
 }
 
 const counts = new Map();
@@ -219,10 +245,16 @@ function render() {
     (role === "" || j.k === Number(role)) &&
     (!years || j.y === null || j.y <= Number(years)) &&
     (!show || (show === "new" ? j.n : show === "posts" ? j.p : marks[show].has(j.id))));
-  $("count").textContent = found.length + " of " + jobs.length + " openings";
-  $("list").replaceChildren(...found.slice(0, limit).map(card));
+  const groups = new Map();
+  for (const j of found) {
+    if (!groups.has(j.c)) groups.set(j.c, []);
+    groups.get(j.c).push(j);
+  }
+  if (company) opened.add(company);
+  $("count").textContent = found.length + " openings at " + groups.size + " companies";
+  $("list").replaceChildren(...[...groups].slice(0, limit).map(([name, list]) => group(name, list)));
   if (!found.length) $("list").append(el("div", "empty", "No openings match these filters."));
-  $("more").hidden = found.length <= limit;
+  $("more").hidden = groups.size <= limit;
 }
 
 const FIELDS = ["q", "company", "region", "role", "years"];

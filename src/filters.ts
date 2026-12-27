@@ -54,6 +54,34 @@ export function rank(job: { title: string }): number {
   return 3;
 }
 
+export function regionOrder(job: { eligibility?: string }): number {
+  const order = ["India", "Worldwide", "Remote", "Europe"];
+  return order.findIndex((r) => job.eligibility?.startsWith(r));
+}
+
+// Companies often post one role once per country; show it as a single entry
+export function mergeByTitle<
+  T extends {
+    company: string;
+    title: string;
+    location?: string;
+    eligibility?: string;
+  },
+>(jobs: T[]): T[] {
+  const groups = new Map<string, T[]>();
+  for (const job of jobs) {
+    const key = `${job.company}|${job.title}`.toLowerCase();
+    groups.set(key, [...(groups.get(key) ?? []), job]);
+  }
+  return [...groups.values()].map((group) => {
+    group.sort((x, y) => regionOrder(x) - regionOrder(y));
+    const places = [...new Set(group.map((j) => j.location ?? ""))];
+    const shown = places.slice(0, 4).join("; ");
+    const extra = places.length > 4 ? ` +${places.length - 4} more` : "";
+    return { ...group[0], location: shown + extra };
+  });
+}
+
 export function stripHtml(html: string): string {
   return html
     .replace(/&lt;/g, "<")
