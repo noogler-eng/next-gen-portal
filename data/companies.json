@@ -1,81 +1,55 @@
 [
-  { "name": "Buffer", "type": "greenhouse", "identifier": "buffer" },
-  { "name": "Close", "type": "lever", "identifier": "close" },
-  { "name": "dscout", "type": "greenhouse", "identifier": "dscout" },
-  { "name": "Toggl", "type": "html", "url": "https://toggl.com/jobs/" },
-  { "name": "SigNoz", "type": "html", "url": "https://signoz.io/careers/" },
-  { "name": "openfx", "type": "html", "url": "https://www.openfx.com/careers" },
-  { "name": "Alaan", "type": "html", "url": "https://www.alaan.com/careers" },
-  { "name": "Bitgo", "type": "greenhouse", "identifier": "bitgo" },
-  { "name": "Onenergy", "type": "greenhouse", "identifier": "Onenergy" },
-  {
-    "name": "Syndigo",
-    "type": "html",
-    "url": "https://syndigo.com/open-positions/"
-  },
-  {
-    "name": "Sardine Ai",
-    "type": "html",
-    "url": "https://www.sardine.ai/careers#top"
-  },
-  {
-    "name": "Bitwarden",
-    "type": "html",
-    "url": "https://bitwarden.com/careers/"
-  },
-  {
-    "name": "Gigaenergy",
-    "type": "html",
-    "url": "https://www.gigaenergy.com/careers"
-  },
-  {
-    "name": "Firstwork",
-    "type": "html",
-    "url": "https://www.firstwork.com/careers"
-  },
-  {
-    "name": "Weavegrid",
-    "type": "html",
-    "url": "https://www.weavegrid.com/careers/job-openings"
-  },
-  {
-    "name": "Thinklabs Ai",
-    "type": "html",
-    "url": "https://thinklabs.ai/careers"
-  },
-  {
-    "name": "phaidra",
-    "type": "html",
-    "url": "https://www.phaidra.ai/careers"
-  },
-  {
-    "name": "Emerald Ai",
-    "type": "html",
-    "url": "https://www.emeraldai.co/careers"
-  },
-  {
-    "name": "Nzero",
-    "type": "html",
-    "url": "https://nzero.com/careers/"
-  },
-  {
-    "name": "SafetyWing",
-    "type": "html",
-    "url": "https://safetywing.pinpointhq.com"
-  },
-  {
-    "name": "Cloudsek",
-    "type": "html",
-    "url": "https://www.cloudsek.com/openings"
-  },
-  {
-    "name": "stripe",
-    "type": "html",
-    "url": "https://stripe.com/careers/search"
-  },
-  {
-    "name": "Peakflo",
-    "type": "yc",
-    "url": "https://www.ycombinator.com/companies/peakflo/jobs"
-  }
+  {"name": "dscout", "type": "greenhouse", "identifier": "dscout"},
+  {"name": "Toggl", "type": "html", "url": "https://toggl.com/jobs/"},
+  {"name": "SigNoz", "type": "ashby", "identifier": "signoz"},
+  {"name": "openfx", "type": "html", "url": "https://www.openfx.com/careers"},
+  {"name": "Alaan", "type": "html", "url": "https://www.alaan.com/careers"},
+  {"name": "Bitgo", "type": "greenhouse", "identifier": "bitgo"},
+  {"name": "Onenergy", "type": "greenhouse", "identifier": "Onenergy"},
+  {"name": "Syndigo", "type": "html", "url": "https://syndigo.com/open-positions/"},
+  {"name": "Sardine Ai", "type": "ashby", "identifier": "sardine"},
+  {"name": "Bitwarden", "type": "html", "url": "https://bitwarden.com/careers/"},
+  {"name": "Gigaenergy", "type": "html", "url": "https://www.gigaenergy.com/careers"},
+  {"name": "Firstwork", "type": "ashby", "identifier": "firstwork"},
+  {"name": "Weavegrid", "type": "html", "url": "https://www.weavegrid.com/careers/job-openings"},
+  {"name": "Thinklabs Ai", "type": "html", "url": "https://thinklabs.ai/careers"},
+  {"name": "phaidra", "type": "html", "url": "https://www.phaidra.ai/careers"},
+  {"name": "Emerald Ai", "type": "html", "url": "https://www.emeraldai.co/careers"},
+  {"name": "Nzero", "type": "html", "url": "https://nzero.com/careers/"},
+  {"name": "SafetyWing", "type": "html", "url": "https://safetywing.pinpointhq.com"},
+  {"name": "Cloudsek", "type": "html", "url": "https://www.cloudsek.com/openings"},
+  {"name": "stripe", "type": "html", "url": "https://stripe.com/careers/search"},
+  {"name": "Peakflo", "type": "html", "url": "https://www.ycombinator.com/companies/peakflo/jobs"},
+  {"name": "Razorpay", "type": "greenhouse", "identifier": "razorpaysoftwareprivatelimited"},
+  {"name": "Groww", "type": "greenhouse", "identifier": "groww"},
+  {"name": "Druva", "type": "greenhouse", "identifier": "druva"},
+  {"name": "Slice", "type": "greenhouse", "identifier": "slice"},
+  {"name": "InMobi", "type": "greenhouse", "identifier": "inmobi"},
+  {"name": "Glance", "type": "greenhouse", "identifier": "glance"},
+  {"name": "HackerRank", "type": "greenhouse", "identifier": "hackerrank"},
+  {"name": "Porter", "type": "greenhouse", "identifier": "porter"},
+  {"name": "HighRadius", "type": "greenhouse", "identifier": "highradius"},
+  {"name": "Observe.AI", "type": "greenhouse", "identifier": "observeai"},
+  {"name": "Meesho", "type": "lever", "identifier": "meesho"},
+  {"name": "Zeta", "type": "lever", "identifier": "zeta"},
+  {"name": "Paytm", "type": "lever", "identifier": "paytm"},
+  {"name": "Mindtickle", "type": "lever", "identifier": "mindtickle"},
+  {"name": "Pocket FM", "type": "lever", "identifier": "pocketfm"},
+  {"name": "Fi", "type": "lever", "identifier": "fi"},
+  {"name": "Atlan", "type": "ashby", "identifier": "atlan"},
+  {"name": "Sarvam", "type": "ashby", "identifier": "sarvam"},
+  {"name": "Navi", "type": "ashby", "identifier": "navi"},
+  {"name": "Infisical", "type": "ashby", "identifier": "infisical"},
+  {"name": "PostHog", "type": "ashby", "identifier": "posthog"},
+  {"name": "Supabase", "type": "ashby", "identifier": "supabase"},
+  {"name": "Composio", "type": "ashby", "identifier": "composio"},
+  {"name": "LiteLLM", "type": "ashby", "identifier": "litellm"},
+  {"name": "Trigger.dev", "type": "ashby", "identifier": "triggerdev"},
+  {"name": "Mem0", "type": "ashby", "identifier": "mem0"},
+  {"name": "Plane", "type": "ashby", "identifier": "plane"},
+  {"name": "RevenueCat", "type": "ashby", "identifier": "revenuecat"},
+  {"name": "Zapier", "type": "ashby", "identifier": "zapier"},
+  {"name": "GitLab", "type": "greenhouse", "identifier": "gitlab"},
+  {"name": "Canonical", "type": "greenhouse", "identifier": "canonical"},
+  {"name": "Metabase", "type": "lever", "identifier": "metabase"}
 ]

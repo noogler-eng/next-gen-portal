@@ -1,18 +1,26 @@
 import * as fs from "fs";
 import * as path from "path";
 import * as cheerio from "cheerio";
-import { CompanyConfig, Job } from "./interfaces";
+import { CompanyConfig, Job, WatchItem } from "./interfaces";
+import {
+  MAX_MIN_YEARS,
+  classifyLocation,
+  escapeHtml,
+  escapeMd,
+  isTargetTitle,
+  minYearsRequired,
+  rank,
+  safeUrl,
+  stripHtml,
+} from "./filters";
 
 const ROOT_DIR = process.cwd();
 const COMPANIES_PATH = path.join(ROOT_DIR, "data", "companies.json");
 const SEEN_JOBS_PATH = path.join(ROOT_DIR, "data", "seen-jobs.json");
 const README_PATH = path.join(ROOT_DIR, "README.md");
 const HTML_PATH = path.join(ROOT_DIR, "index.html");
-
-// Target filters (adjust regex to match your tech stack & seniority)
-const TITLE_REGEX =
-  /(software engineer|frontend|backend|fullstack|developer|junior|forward|deployed)/i;
-const EXCLUDE_REGEX = /(senior|staff|lead|principal|director|manager)/i;
+const WATCHLIST_PATH = path.join(ROOT_DIR, "data", "watchlist.json");
+const failedBoards: string[] = [];
 
 // Helper: Resolve relative URLs
 function resolveUrl(baseUrl: string, relativeUrl: string): string {
@@ -25,34 +33,36 @@ function resolveUrl(baseUrl: string, relativeUrl: string): string {
   }
 }
 
+async function getJson<T>(company: string, url: string): Promise<T | null> {
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return (await res.json()) as T;
+  } catch (e) {
+    console.error(`Error fetching ${company}:`, e);
+    failedBoards.push(company);
+    return null;
+  }
+}
+
 // 1. Greenhouse API Scraper
 async function fetchGreenhouseJobs(
   company: string,
   identifier: string,
 ): Promise<Job[]> {
-  try {
-    const res = await fetch(
-      `https://boards-api.greenhouse.io/v1/boards/${identifier}/jobs`,
-    );
-    if (!res.ok) return [];
-    const data = (await res.json()) as { jobs: any[] };
-
-    return data.jobs
-      .filter(
-        (j: any) => TITLE_REGEX.test(j.title) && !EXCLUDE_REGEX.test(j.title),
-      )
-      .map((j: any) => ({
-        id: `gh-${identifier}-${j.id}`,
-        company,
-        title: j.title,
-        url: j.absolute_url,
-        location: j.location?.name || "Remote / Unspecified",
-        jobType: "Full-time",
-      }));
-  } catch (e) {
-    console.error(`Error fetching Greenhouse for ${company}:`, e);
-    return [];
-  }
+  const data = await getJson<{ jobs: any[] }>(
+    company,
+    `https://boards-api.greenhouse.io/v1/boards/${identifier}/jobs?content=true`,
+  );
+  return (data?.jobs ?? []).map((j: any) => ({
+    id: `gh-${identifier}-${j.id}`,
+    company,
+    title: j.title,
+    url: j.absolute_url,
+    location: j.location?.name || "Unspecified",
+    jobType: "Full-time",
+    description: stripHtml(j.content || ""),
+  }));
 }
 
 // 2. Lever API Scraper
@@ -60,192 +70,100 @@ async function fetchLeverJobs(
   company: string,
   identifier: string,
 ): Promise<Job[]> {
-  try {
-    const res = await fetch(
-      `https://api.lever.co/v0/postings/${identifier}?mode=json`,
-    );
-    if (!res.ok) return [];
-    const postings = (await res.json()) as any[];
-
-    return postings
-      .filter(
-        (p: any) => TITLE_REGEX.test(p.text) && !EXCLUDE_REGEX.test(p.text),
-      )
-      .map((p: any) => ({
-        id: `lever-${identifier}-${p.id}`,
-        company,
-        title: p.text,
-        url: p.hostedUrl,
-        location: p.categories?.location || "Remote / Unspecified",
-        jobType: p.categories?.commitment || "Full-time",
-      }));
-  } catch (e) {
-    console.error(`Error fetching Lever for ${company}:`, e);
-    return [];
-  }
+  const postings = await getJson<any[]>(
+    company,
+    `https://api.lever.co/v0/postings/${identifier}?mode=json`,
+  );
+  return (postings ?? []).map((p: any) => ({
+    id: `lever-${identifier}-${p.id}`,
+    company,
+    title: p.text,
+    url: p.hostedUrl,
+    location:
+      p.categories?.allLocations?.join(", ") ||
+      p.categories?.location ||
+      "Unspecified",
+    jobType: p.categories?.commitment || "Full-time",
+    description: [
+      p.descriptionPlain,
+      ...(p.lists ?? []).map((l: any) => stripHtml(l.content || "")),
+    ].join(" "),
+  }));
 }
 
-// 3. Paginated HTML Scraper
-async function fetchHtmlJobs(
+// 2b. Ashby API Scraper
+async function fetchAshbyJobs(
   company: string,
-  startUrl: string,
-  maxPages = 5,
+  identifier: string,
 ): Promise<Job[]> {
-  const jobs: Job[] = [];
-  const visitedPages = new Set<string>();
-  const seenJobUrls = new Set<string>();
-  let currentUrl: string | null = startUrl;
-  let pageCount = 0;
-
-  while (currentUrl && pageCount < maxPages && !visitedPages.has(currentUrl)) {
-    visitedPages.add(currentUrl);
-    pageCount++;
-
-    try {
-      console.log(`  -> Scraping ${company} page ${pageCount}: ${currentUrl}`);
-      const res = await fetch(currentUrl, {
-        headers: {
-          "User-Agent": "Mozilla/5.0 (Compatible; JobCrawlerBot/1.0)",
-        },
-      });
-      if (!res.ok) break;
-
-      const html = await res.text();
-      const $ = cheerio.load(html);
-      let newJobsOnThisPage = 0;
-
-      $("a, h2, h3, li").each((_, el) => {
-        const text = $(el).text().trim();
-        if (
-          TITLE_REGEX.test(text) &&
-          !EXCLUDE_REGEX.test(text) &&
-          text.length > 5 &&
-          text.length < 100
-        ) {
-          let jobUrl = $(el).is("a")
-            ? $(el).attr("href")
-            : $(el).closest("a").attr("href") || currentUrl!;
-          jobUrl = resolveUrl(currentUrl!, jobUrl!);
-
-          if (!seenJobUrls.has(jobUrl)) {
-            seenJobUrls.add(jobUrl);
-            const cleanTitle = text.replace(/\s+/g, " ").trim();
-
-            // Try to sniff location from surrounding DOM text
-            const contextText = $(el).parent().text();
-            let location = "Remote / Flexible";
-            if (/remote/i.test(contextText)) location = "Remote";
-            else if (/india/i.test(contextText)) location = "India / Remote";
-
-            jobs.push({
-              id: `html-${company.toLowerCase()}-${cleanTitle.replace(/\s+/g, "-")}`,
-              company,
-              title: cleanTitle,
-              url: jobUrl,
-              location,
-              jobType: "Full-time",
-            });
-            newJobsOnThisPage++;
-          }
-        }
-      });
-
-      if (newJobsOnThisPage === 0 && pageCount > 1) break;
-
-      // Detect Next Page link
-      let nextUrl: string | null = null;
-      const nextLink = $(
-        'a[rel="next"], a.next, a.next-page, a[aria-label*="Next" i]',
-      ).first();
-      if (nextLink.length > 0 && nextLink.attr("href")) {
-        nextUrl = resolveUrl(currentUrl, nextLink.attr("href")!);
-      } else {
-        $("a").each((_, el) => {
-          const linkText = $(el).text().trim().toLowerCase();
-          if (
-            (linkText === "next" ||
-              linkText === "next ›" ||
-              linkText === "next →") &&
-            $(el).attr("href")
-          ) {
-            nextUrl = resolveUrl(currentUrl!, $(el).attr("href")!);
-            return false;
-          }
-        });
-      }
-
-      // Fallback query parameter pagination (?page=N)
-      if (!nextUrl) {
-        const parsed = new URL(startUrl);
-        parsed.searchParams.set("page", String(pageCount + 1));
-        const candidateUrl = parsed.toString();
-        if (!visitedPages.has(candidateUrl)) nextUrl = candidateUrl;
-      }
-
-      currentUrl = nextUrl;
-      if (currentUrl && pageCount < maxPages) {
-        await new Promise((resolve) => setTimeout(resolve, 500));
-      }
-    } catch (e) {
-      console.error(`Error scraping HTML page ${pageCount} for ${company}:`, e);
-      break;
-    }
-  }
-
-  return jobs;
+  const data = await getJson<{ jobs: any[] }>(
+    company,
+    `https://api.ashbyhq.com/posting-api/job-board/${identifier}`,
+  );
+  return (data?.jobs ?? [])
+    .filter((j: any) => j.isListed !== false)
+    .map((j: any) => ({
+      id: `ashby-${identifier}-${j.id}`,
+      company,
+      title: j.title,
+      url: j.jobUrl,
+      location: [
+        j.location,
+        ...(j.secondaryLocations ?? []).map((l: any) => l.location),
+      ]
+        .filter(Boolean)
+        .join(", "),
+      jobType: j.workplaceType || (j.isRemote ? "Remote" : "Full-time"),
+      description: j.descriptionPlain || "",
+    }));
 }
 
-// 4. Y Combinator Work at a Startup Scraper (`type: "yc"`)
-async function fetchYcJobs(company: string, url: string): Promise<Job[]> {
+// 3. HTML Scraper: only counts links that look like an individual job posting
+const POSTING_URL = /\/(jobs?|careers?|positions?|openings?|postings?)\/[^/?#]{3,}/i;
+
+async function fetchHtmlJobs(company: string, url: string): Promise<Job[]> {
   try {
     const res = await fetch(url, {
       headers: {
-        "User-Agent":
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "User-Agent": "Mozilla/5.0 (Compatible; JobCrawlerBot/1.0)",
       },
+      signal: AbortSignal.timeout(30_000),
     });
-    if (!res.ok) return [];
-    const html = await res.text();
-    const $ = cheerio.load(html);
-    const jobs: Job[] = [];
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const $ = cheerio.load(await res.text());
+    const jobs = new Map<string, Job>();
 
-    $("a, div, li").each((_, el) => {
-      const text = $(el).text().trim();
-      if (
-        TITLE_REGEX.test(text) &&
-        !EXCLUDE_REGEX.test(text) &&
-        text.length > 5 &&
-        text.length < 120
-      ) {
-        const linkEl = $(el).is("a") ? $(el) : $(el).find("a").first();
-        const jobUrl = linkEl.attr("href")
-          ? resolveUrl(url, linkEl.attr("href")!)
-          : url;
+    $("a[href]").each((_, el) => {
+      const heading = $(el).find("h2, h3, h4").first().text();
+      const title = (heading || $(el).text()).replace(/\s+/g, " ").trim();
+      const jobUrl = resolveUrl(url, $(el).attr("href")!);
+      if (title.length > 100 || !POSTING_URL.test(jobUrl)) return;
 
-        const parentText = $(el).parent().text();
-        let location = "Remote / Worldwide";
-        if (/remote/i.test(parentText)) location = "Remote";
-        else if (/india/i.test(parentText)) location = "India / Remote";
+      const context = $(el).parent().text();
+      let location = "Unspecified";
+      if (/india/i.test(context)) location = "India";
+      else if (/remote/i.test(context)) location = "Remote";
 
-        const cleanTitle = text.split("\n")[0].trim();
-        if (cleanTitle.length > 5 && cleanTitle.length < 100) {
-          jobs.push({
-            id: `yc-${company.toLowerCase()}-${cleanTitle.replace(/\s+/g, "-")}`,
-            company,
-            title: cleanTitle,
-            url: jobUrl,
-            location,
-            jobType: "Full-time",
-          });
-        }
-      }
+      jobs.set(jobUrl, {
+        id: `html-${jobUrl}`,
+        company,
+        title,
+        url: jobUrl,
+        location,
+        jobType: "Full-time",
+      });
     });
 
-    return Array.from(new Map(jobs.map((j) => [j.title, j])).values());
+    return [...jobs.values()];
   } catch (e) {
-    console.error(`Error fetching YC jobs for ${company}:`, e);
+    console.error(`Error scraping ${company}:`, e);
+    failedBoards.push(company);
     return [];
   }
+}
+
+function experienceLabel(job: Job): string {
+  return job.minYears == null ? "Years not stated" : `${job.minYears}+ yrs`;
 }
 
 async function run() {
@@ -275,18 +193,38 @@ async function run() {
     console.log(`Checking ${c.name} (${c.type})...`);
     if (c.type === "greenhouse" && c.identifier) {
       allJobs.push(...(await fetchGreenhouseJobs(c.name, c.identifier)));
+    } else if (c.type === "ashby" && c.identifier) {
+      allJobs.push(...(await fetchAshbyJobs(c.name, c.identifier)));
     } else if (c.type === "lever" && c.identifier) {
       allJobs.push(...(await fetchLeverJobs(c.name, c.identifier)));
     } else if (c.type === "html" && c.url) {
-      allJobs.push(...(await fetchHtmlJobs(c.name, c.url, c.maxPages ?? 5)));
-    } else if (c.type === "yc" && c.url) {
-      allJobs.push(...(await fetchYcJobs(c.name, c.url)));
+      allJobs.push(...(await fetchHtmlJobs(c.name, c.url)));
     }
   }
 
+  // Nothing fetched at all usually means a network problem: keep the old dashboard
+  if (allJobs.length === 0) {
+    console.error("No jobs fetched from any board; leaving files unchanged.");
+    process.exit(1);
+  }
+
+  const matched: Job[] = [];
+  for (const job of allJobs) {
+    if (!isTargetTitle(job.title) || !safeUrl(job.url)) continue;
+    const eligibility = classifyLocation(job.location ?? "");
+    if (!eligibility) continue;
+    const minYears = minYearsRequired(job.description ?? "");
+    if (minYears !== null && minYears > MAX_MIN_YEARS) continue;
+    matched.push({ ...job, eligibility, minYears });
+  }
+
   const uniqueJobs = Array.from(
-    new Map(allJobs.map((j) => [j.id, j])).values(),
-  );
+    new Map(matched.map((j) => [j.id, j])).values(),
+  ).sort((x, y) => rank(x) - rank(y) || x.company.localeCompare(y.company));
+
+  const watchlist: WatchItem[] = fs.existsSync(WATCHLIST_PATH)
+    ? JSON.parse(fs.readFileSync(WATCHLIST_PATH, "utf-8"))
+    : [];
 
   const currentJobIds: string[] = [];
   const processedJobs: Job[] = uniqueJobs.map((job) => {
@@ -307,16 +245,27 @@ async function run() {
   md += `**Last Checked:** \`${new Date().toUTCString()}\`  \n`;
   md += `**Active Positions Found:** \`${processedJobs.length}\`\n\n`;
   md += `---\n\n`;
-  md += `| Status | Company | Role / Title | Location | Type | Direct Apply |\n`;
-  md += `| :---: | :--- | :--- | :--- | :---: | :---: |\n`;
+  md += `Filtered for React Native, software and forward deployed roles that are in India or open remotely, asking for at most ${MAX_MIN_YEARS} years. "Experience" is read automatically from the posting, so confirm it there.\n\n`;
+  md += `| Status | Company | Role / Title | Location | Eligibility | Experience | Direct Apply |\n`;
+  md += `| :---: | :--- | :--- | :--- | :---: | :---: | :---: |\n`;
 
   if (processedJobs.length === 0) {
-    md += `| — | No matching roles found at this moment. Check back tomorrow! | — | — | — | — |\n`;
+    md += `| — | No matching roles found at this moment. Check back tomorrow! | — | — | — | — | — |\n`;
   } else {
     for (const job of processedJobs) {
       const badge = job.isNew ? "🔥 **NEW**" : "✅ Active";
-      md += `| ${badge} | **${job.company}** | ${job.title} | ${job.location} | ${job.jobType} | [Apply](${job.url}) |\n`;
+      md += `| ${badge} | **${escapeMd(job.company)}** | ${escapeMd(job.title)} | ${escapeMd(job.location ?? "")} | ${job.eligibility} | ${experienceLabel(job)} | [Apply](${safeUrl(job.url)}) |\n`;
     }
+  }
+
+  if (watchlist.length) {
+    md += `\n## Check by hand\n\n`;
+    for (const w of watchlist) {
+      md += `- [${escapeMd(w.company)}](${safeUrl(w.url)}): ${escapeMd(w.note)}\n`;
+    }
+  }
+  if (failedBoards.length) {
+    md += `\n> Could not read: ${failedBoards.map(escapeMd).join(", ")}\n`;
   }
 
   md += `\n\n---  \n*Maintained automatically via automated background workflows.*`;
@@ -383,18 +332,20 @@ async function run() {
             
             <div class="space-y-1.5 flex-1 min-w-0">
               <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">${job.company}</span>
+                <span class="font-semibold text-stone-900 text-base tracking-tight company-name">${escapeHtml(job.company)}</span>
                 ${job.isNew ? '<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-orange-50 text-[#f16529] border border-orange-200">NEW</span>' : ""}
               </div>
-              <div class="text-sm font-medium text-stone-700 job-title">${job.title}</div>
+              <div class="text-sm font-medium text-stone-700 job-title">${escapeHtml(job.title)}</div>
               <div class="flex items-center gap-3 text-xs text-stone-500">
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 ${job.location}</span>
-                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">${job.jobType}</span>
+                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium location-text">📍 ${escapeHtml(job.location ?? "")}</span>
+                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">${escapeHtml(job.jobType ?? "")}</span>
+                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">${job.eligibility}</span>
+                <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-600 font-medium">${experienceLabel(job)}</span>
               </div>
             </div>
 
             <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
-              <a href="${job.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
+              <a href="${escapeHtml(safeUrl(job.url))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-[#f16529] hover:bg-[#e0561d] text-white transition-colors shadow-sm">
                 Apply &rarr;
               </a>
             </div>
@@ -408,7 +359,7 @@ async function run() {
     </div>
 
     <footer class="mt-10 text-center text-xs text-stone-400">
-      Automated Startup Job Portal &bull; Y Combinator Aesthetic & Pagination Enabled
+      Automated Startup Job Portal &bull; India & remote roles, early career
     </footer>
 
   </div>
@@ -436,7 +387,7 @@ async function run() {
 
   fs.writeFileSync(HTML_PATH, htmlContent, "utf-8");
   console.log(
-    "Successfully generated YC-styled index.html with location and pagination support.",
+    "Successfully generated index.html.",
   );
 }
 

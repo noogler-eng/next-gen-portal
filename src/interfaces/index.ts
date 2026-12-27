@@ -1,9 +1,8 @@
 export interface CompanyConfig {
   name: string;
-  type: "greenhouse" | "lever" | "html" | "yc";
+  type: "greenhouse" | "lever" | "ashby" | "html";
   identifier?: string;
   url?: string;
-  maxPages?: number; // Optional pagination limit for HTML scrapers (defaults to 5)
 }
 
 export interface Job {
@@ -14,4 +13,13 @@ export interface Job {
   location?: string;
   jobType?: string;
   isNew?: boolean;
+  description?: string;
+  eligibility?: string;
+  minYears?: number | null;
+}
+
+export interface WatchItem {
+  company: string;
+  url: string;
+  note: string;
 }
