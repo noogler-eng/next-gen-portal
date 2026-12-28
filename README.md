@@ -2,8 +2,8 @@
 
 > Live aggregator powered by GitHub Actions, TypeScript, ATS APIs, YC & Paginated Scrapers.
 
-**Last Checked:** `Sun, 27 Dec 2026 15:15:26 GMT`  
-**Active Positions Found:** `500`
+**Last Checked:** `Mon, 28 Dec 2026 18:52:00 GMT`  
+**Active Positions Found:** `498`
 
 ---
 
@@ -144,8 +144,6 @@ Filtered for React Native, software and forward deployed roles in India (office 
 | ✅ Active | **ElevenLabs** | Full-Stack Engineer - Ads Engine | Remote, Europe, Switzerland, United Kingdom, Netherlands | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/ElevenLabs/3abf96ca-2937-4290-9d23-5208aece08b2) |
 | ✅ Active | **ElevenLabs** | Full-Stack Engineer - ElevenCreative Enterprise | Remote, Europe, Switzerland, United Kingdom, Netherlands | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/ElevenLabs/34dbe44c-9815-40b2-81f4-91c607fd84b2) |
 | ✅ Active | **ElevenLabs** | Full-Stack Engineer - ElevenMusic | Remote, Denmark, United Kingdom, Netherlands, France | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/ElevenLabs/0547cf3a-856f-4db2-8307-73db634c4096) |
-| ✅ Active | **ElevenLabs** | Full-Stack Engineer (Backend Leaning) - Poland | Poland, Warsaw | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/ElevenLabs/777342d9-9256-4227-8aaa-8bd8e4b6a08b) |
-| ✅ Active | **ElevenLabs** | Full-Stack Engineer (Front-End Leaning) - Poland | Poland, Warsaw | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/ElevenLabs/ee02db36-19e1-4a0c-9b74-4cc8cda524df) |
 | ✅ Active | **ElevenLabs** | Full-Stack Engineer - Poland | Poland, Warsaw | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/ElevenLabs/44f6bfc2-f5c3-45ff-98a2-229be504914b) |
 | ✅ Active | **Infisical** | Full Stack Engineer | United States, United Kingdom, Brazil, Canada | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/infisical/a7c8a660-ae2a-467c-91dd-db34cfce29e7) |
 | ✅ Active | **Jobgether** | Full-Stack Software Engineer | Romania; Spain | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.lever.co/jobgether/0d9474b5-2ba2-449d-850e-0f03e79c8d3d) |
@@ -211,8 +209,10 @@ Filtered for React Native, software and forward deployed roles in India (office 
 | ✅ Active | **Gohighlevel** | Software Development Engineer II - CRM | India | India | 2+ yrs | [Apply](https://jobs.lever.co/gohighlevel/92002249-671d-4d08-96b0-e87c1d6082cb) |
 | ✅ Active | **Gravitonresearchcapital** | Application Reliability Engineer | Gurugram, Haryana, India | India | 2+ yrs | [Apply](https://job-boards.greenhouse.io/gravitonresearchcapital/jobs/8781321002) |
 | ✅ Active | **Gravitonresearchcapital** | Software Engineer- Python | Gurugram, Haryana, India | India | Years not stated | [Apply](https://job-boards.greenhouse.io/gravitonresearchcapital/jobs/8147013002) |
+| ✅ Active | **Ion** | Software Developer, 2027 Leadership Development Program, ION Group, India | Noida, Mumbai, Pune, Hyderabad, Gurugram | India | Years not stated | [Apply](https://jobs.lever.co/ion/6f66cbb4-c882-4234-b84e-68baea56e1ea) |
+| ✅ Active | **Jobgether** | Software Development Engineer - Backend | India | India | 2+ yrs | [Apply](https://jobs.lever.co/jobgether/180f51d5-e19c-4e8d-ae5f-228b44845aa0) |
 
-Showing the first 200. Open `index.html` to filter all 500.
+Showing the first 200. Open `index.html` to filter all 498.
 
 ## Check by hand
 
@@ -220,7 +220,7 @@ Showing the first 200. Open `index.html` to filter all 500.
 - [Zuddl](https://zuddl.keka.com/careers): India software engineer role asks for 3+ years; watch for junior openings
 - [Wellfound React Native](https://wellfound.com/role/r/react-native): Job board that cannot be scraped here
 
-> Could not read: Lattice, Kardfinancialinc, Kaleo, Itftherapeutics, Imafinancialgroup, Iftother, Humansignal, Heygen, Heritageholdings, Healthverity, Gradientai, Headlandsresearch, Granum, Fortrobotics, Fortitudegroupholdingsllc, Focalsystems, Fleetio, Evergreennephrology, Everchron, Equummedical
+> Could not read: Enterpret, Acutechgroupinc, Acryldata, Abbyy, Gate, Mozilla, Prosperhealth, Olsson, Mindsquareag, Interdependence
 
 
 ---  
