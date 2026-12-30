@@ -2,8 +2,8 @@
 
 > Live aggregator powered by GitHub Actions, TypeScript, ATS APIs, YC & Paginated Scrapers.
 
-**Last Checked:** `Tue, 29 Dec 2026 16:23:48 GMT`  
-**Active Positions Found:** `495`
+**Last Checked:** `Wed, 30 Dec 2026 16:19:21 GMT`  
+**Active Positions Found:** `487`
 
 ---
 
@@ -22,7 +22,6 @@ Filtered for React Native, software and forward deployed roles in India (office 
 | ✅ Active | **Bjakcareer** | Mobile Application Developer | India; Austria; Spain; Ireland +3 more | India | 3+ yrs | [Apply](https://jobs.ashbyhq.com/bjakcareer/99aee288-831b-459f-af68-cc50ef6f7b6f) |
 | ✅ Active | **Bjakcareer** | Mobile Engineer - AI Finance Agent | India; Poland; Portugal; Austria +5 more | India | 3+ yrs | [Apply](https://jobs.ashbyhq.com/bjakcareer/80b042e4-0dca-4c7f-a177-3ef8ee9e22b2) |
 | ✅ Active | **Remotepeople** | Mobile Engineer (APAC) | APAC or China (Remote) | Worldwide/APAC | 3+ yrs | [Apply](https://job-boards.eu.greenhouse.io/remotepeople/jobs/5073412101) |
-| ✅ Active | **Reacher** | Mobile Consumer Engineer | Remote | Remote: check country | Years not stated | [Apply](https://jobs.ashbyhq.com/reacher/feee83b1-5b0d-44ce-b978-aef18ba6d4a8) |
 | ✅ Active | **Bjakcareer** | Mobile Application Developer  | Sweden | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/bjakcareer/38dc6aab-6c1c-4641-86da-cf6b9b68fd29) |
 | ✅ Active | **ElevenLabs** | Mobile Engineer - ElevenMusic | Remote, Croatia, Hungary, Switzerland, Poland, United Kingdom | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/ElevenLabs/1b90a2b2-1352-458d-b2b7-3900f6e02df5) |
 | ✅ Active | **Bjakcareer** | Mobile Developer - AI Finance Agent | Sweden; Netherlands | Europe/UK remote: check India | 3+ yrs | [Apply](https://jobs.ashbyhq.com/bjakcareer/a351004b-d5ef-47a9-9d7f-b93d5ccbc1f3) |
@@ -57,7 +56,6 @@ Filtered for React Native, software and forward deployed roles in India (office 
 | ✅ Active | **ElevenLabs** | Forward Deployed Engineer - Software Engineer - United Kingdom | London, United Kingdom | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/ElevenLabs/2d0016e0-3cc2-4ec7-b164-bc2b83990fb6) |
 | ✅ Active | **Ema** | Forward Deployed Builder | United Kingdom (Remote) | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/ema/b6114740-f6a9-4d98-8d2c-6c6017ba9417) |
 | ✅ Active | **Goteleport** | Site Reliability Engineer (Forward Deployed) | United States (Remote), United Kingdom (Remote) | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/goteleport/219963ed-01b6-4e78-a9c8-7048c0109141) |
-| ✅ Active | **Jobgether** | Forward Deployed Engineer (m/w/d) – AI-native Software Factory | Germany | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.lever.co/jobgether/9151642c-d2a4-4b3f-a06f-23f781a7c26a) |
 | ✅ Active | **Kong** | Forward Deployed Engineer, AI Adoption Acceleration | England, United Kingdom | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/kong/3e5ef5b8-686d-4915-b436-26bcd2140951) |
 | ✅ Active | **Kong** | Forward Deployed Engineer | France, England, United Kingdom; England, United Kingdom, Sweden | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/kong/456324ef-164a-4698-be6d-d94ec1a90761) |
 | ✅ Active | **n8n** | Forward Deployed Engineer - EMEA | Germany, Bosnia, Norway, Estonia, Latvia, Slovenia, Netherlands, Hungary, Portugal, Poland, Serbia, Austria, Finland, Montenegro, Albania, Lithuania, Slovakia, Ireland, Bulgaria, Denmark, Belgium, Czech Republic, United Kingdom, Croatia, Spain, Greece | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/n8n/c9fc97fa-a473-4133-b3cb-502785649ecd) |
@@ -91,13 +89,14 @@ Filtered for React Native, software and forward deployed roles in India (office 
 | ✅ Active | **Wundermanthompson** | SFCC Frontend Developer | Mumbai, India | India | Years not stated | [Apply](https://www.vml.com/careers/job/8923138002?gh_jid=8923138002) |
 | ✅ Active | **Bjakcareer** | Full Stack Software Engineer - AI Finance Agent | India; Netherlands; Germany; Poland +5 more | India | 3+ yrs | [Apply](https://jobs.ashbyhq.com/bjakcareer/08454ce3-a782-45b8-834e-a3c9452b1647) |
 | ✅ Active | **Capco** | Mid Full Stack Developer with JavaScript -Pune/Vadodara | India - Pune | India | 3+ yrs | [Apply](https://job-boards.greenhouse.io/capco/jobs/8491673) |
+| 🔥 **NEW** | **Celonis** | Full stack AI Engineer | Bangalore, India | India | 3+ yrs | [Apply](https://job-boards.greenhouse.io/celonis/jobs/7885808003?gh_jid=7885808003) |
 | ✅ Active | **Couchbaseinc** |  Full Stack Web Developer | Bangalore, India | India | 3+ yrs | [Apply](https://job-boards.greenhouse.io/couchbaseinc/jobs/4738379006) |
 | ✅ Active | **Endpointclinical** | Front-End Engineer (Berribot Test) | Hyderabad, India | India | 3+ yrs | [Apply](https://jobs.lever.co/endpointclinical/9fd9fdbd-3242-435a-8c78-9919f9888f75) |
 | ✅ Active | **Energyexemplarllc** | Software Engineer (Full Stack) | Pune, Maharashtra, India | India | 3+ yrs | [Apply](https://job-boards.greenhouse.io/energyexemplarllc/jobs/5520006008) |
 | ✅ Active | **Extremenetworks** | Full-Stack Software Engineer – GoLang- Flutter-UI --10532 | Bangalore | India | 3+ yrs | [Apply](https://jobs.lever.co/extremenetworks/31c2e5ec-febe-4123-a96b-b2013f0f51ea) |
 | ✅ Active | **Gohighlevel** | Software Development Engineer II (Frontend) - Opportunities | India | India | 3+ yrs | [Apply](https://jobs.lever.co/gohighlevel/e5334935-0cf7-4c61-9a3e-77cf7eb1848f) |
 | ✅ Active | **Gohighlevel** | Software Development Engineer II (Fullstack) - Contacts | India | India | 3+ yrs | [Apply](https://jobs.lever.co/gohighlevel/254ef24c-ff4b-42c9-8b43-603e55e650a3) |
-| ✅ Active | **Jobgether** | Frontend Engineer | India; Spain; UK | India | 3+ yrs | [Apply](https://jobs.lever.co/jobgether/96656ca3-a6bc-40e2-87e7-21038c2fb753) |
+| ✅ Active | **Jobgether** | Frontend Engineer | India | India | 3+ yrs | [Apply](https://jobs.lever.co/jobgether/96656ca3-a6bc-40e2-87e7-21038c2fb753) |
 | ✅ Active | **Particle41Llc** | Frontend Developer | India - Remote | India | 3+ yrs | [Apply](https://job-boards.greenhouse.io/particle41llc/jobs/4251714008) |
 | ✅ Active | **Particle41Llc** | Full Stack Developer (.NET) | India - Remote | India | 3+ yrs | [Apply](https://job-boards.greenhouse.io/particle41llc/jobs/5167793008) |
 | ✅ Active | **Particle41Llc** | Full Stack Javascript &amp; Database Developer | India - Remote | India | 3+ yrs | [Apply](https://job-boards.greenhouse.io/particle41llc/jobs/4484773008) |
@@ -141,11 +140,10 @@ Filtered for React Native, software and forward deployed roles in India (office 
 | ✅ Active | **ElevenLabs** | Full-Stack Engineer - Ads Engine | Remote, Europe, Switzerland, United Kingdom, Netherlands | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/ElevenLabs/3abf96ca-2937-4290-9d23-5208aece08b2) |
 | ✅ Active | **ElevenLabs** | Full-Stack Engineer - ElevenCreative Enterprise | Remote, Europe, Switzerland, United Kingdom, Netherlands | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/ElevenLabs/34dbe44c-9815-40b2-81f4-91c607fd84b2) |
 | ✅ Active | **ElevenLabs** | Full-Stack Engineer - ElevenMusic | Remote, Denmark, United Kingdom, Netherlands, France | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/ElevenLabs/0547cf3a-856f-4db2-8307-73db634c4096) |
-| 🔥 **NEW** | **ElevenLabs** | Full-Stack Engineer (Backend Leaning) - Poland | Poland, Warsaw | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/ElevenLabs/777342d9-9256-4227-8aaa-8bd8e4b6a08b) |
-| 🔥 **NEW** | **ElevenLabs** | Full-Stack Engineer (Front-End Leaning) - Poland | Poland, Warsaw | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/ElevenLabs/ee02db36-19e1-4a0c-9b74-4cc8cda524df) |
+| ✅ Active | **ElevenLabs** | Full-Stack Engineer (Backend Leaning) - Poland | Poland, Warsaw | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/ElevenLabs/777342d9-9256-4227-8aaa-8bd8e4b6a08b) |
+| ✅ Active | **ElevenLabs** | Full-Stack Engineer (Front-End Leaning) - Poland | Poland, Warsaw | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/ElevenLabs/ee02db36-19e1-4a0c-9b74-4cc8cda524df) |
 | ✅ Active | **ElevenLabs** | Full-Stack Engineer - Poland | Poland, Warsaw | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/ElevenLabs/44f6bfc2-f5c3-45ff-98a2-229be504914b) |
 | ✅ Active | **Infisical** | Full Stack Engineer | United States, United Kingdom, Brazil, Canada | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/infisical/a7c8a660-ae2a-467c-91dd-db34cfce29e7) |
-| ✅ Active | **Jobgether** | Full-Stack Software Engineer | Romania; Spain | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.lever.co/jobgether/0d9474b5-2ba2-449d-850e-0f03e79c8d3d) |
 | ✅ Active | **Joko** | Software Engineer, Full-Stack | Paris, Barcelona | Europe/UK remote: check India | Years not stated | [Apply](https://jobs.ashbyhq.com/joko/2f122a74-c0a5-4836-b851-d296f20626cc) |
 | ✅ Active | **Literal Labs** | Full Stack, FDE, ML Eng, ML Researcher, DevOps \| Junior - Principal \| REMOTE(UK / EU) | Full Stack, FDE, ML Eng, ML Researcher, DevOps, Junior - Principal, REMOTE(UK / EU) | Europe/UK remote: check India | Years not stated | [Apply](https://news.ycombinator.com/item?id=50743008) |
 | ✅ Active | **Melotech** | Full-Stack Developer, Music &amp; Audio | Berlin, New York, London | Europe/UK remote: check India | 2+ yrs | [Apply](https://jobs.ashbyhq.com/melotech/a7d99ee2-75fe-4a12-8f6c-1ecedaa68a3e) |
@@ -195,7 +193,6 @@ Filtered for React Native, software and forward deployed roles in India (office 
 | ✅ Active | **Digicert** | Application Security Engineer | Bangalore | India | 2+ yrs | [Apply](https://www.digicert.com/careers/?gh_jid=8235633002) |
 | ✅ Active | **DocsDocs Technologies** | Software Engineer (AI / Automation) \| REMOTE (US or India) \| Full-time \| US: $20/hr + equity; India: USD 1,500/month \| https://docs-docs.com | Software Engineer (AI / Automation), REMOTE (US or India), Full-time, US: $20/hr + equity; India: USD 1,500/month, https | India | Years not stated | [Apply](https://news.ycombinator.com/item?id=50769237) |
 | ✅ Active | **Eclinicalsolutions** | Product Support Engineer II | Bangalore, Karnataka | India | 2+ yrs | [Apply](https://job-boards.greenhouse.io/eclinicalsolutions/jobs/5266330007) |
-| 🔥 **NEW** | **Endpointclinical** | Software Developer, AI | Bengaluru, India | India | 2+ yrs | [Apply](https://jobs.lever.co/endpointclinical/13888fc2-f5b7-439e-9f75-e9eff765acb1) |
 | ✅ Active | **Entrata** | Software Engineer | Pune, India | India | 2+ yrs | [Apply](https://jobs.lever.co/entrata/661bbcc5-3514-4ba3-b616-8838da6c53ec) |
 | ✅ Active | **Esri** | Product Engineer - Geospatial Data Science | New Delhi, Delhi, India | India | 2+ yrs | [Apply](https://www.esri.com/careers/5181330007?gh_jid=5181330007) |
 | ✅ Active | **Ethernovia** | Software Engineer-Device Drivers | India | India | Years not stated | [Apply](https://job-boards.greenhouse.io/ethernovia/jobs/4086326007) |
@@ -211,8 +208,11 @@ Filtered for React Native, software and forward deployed roles in India (office 
 | ✅ Active | **Ion** | Software Developer, 2027 Leadership Development Program, ION Group, India | Noida, Mumbai, Pune, Hyderabad, Gurugram | India | Years not stated | [Apply](https://jobs.lever.co/ion/6f66cbb4-c882-4234-b84e-68baea56e1ea) |
 | ✅ Active | **Kaseya** | Software Engineer I | Pune, India | India | 2+ yrs | [Apply](https://www.kaseya.com/careers/jobs/id/6144274004/?gh_jid=6144274004) |
 | ✅ Active | **Lgads** | Software Engineer II | Bangalore, India | India | 2+ yrs | [Apply](https://jobs.ashbyhq.com/lgads/57f48091-6bf5-4dff-9e16-5f856f6c0b20) |
+| ✅ Active | **Modulrfinance** | Software Engineer -Backend | Pune | India | Years not stated | [Apply](https://boards.greenhouse.io/modulrfinance/jobs/7735424002?gh_jid=7735424002) |
+| ✅ Active | **Neuralconcept** | Product Quality Engineer &amp; Test Automation - India | Pune | India | Years not stated | [Apply](https://jobs.ashbyhq.com/neuralconcept/291e4eb7-9c61-4a67-8dfc-5b55c6c2d9ea) |
+| 🔥 **NEW** | **Nice** | Software Engineer, CX | India - Pune | India | 2+ yrs | [Apply](https://boards.eu.greenhouse.io/nice/jobs/5078900101?gh_jid=5078900101) |
 
-Showing the first 200. Open `index.html` to filter all 495.
+Showing the first 200. Open `index.html` to filter all 487.
 
 ## Check by hand
 
@@ -220,7 +220,7 @@ Showing the first 200. Open `index.html` to filter all 495.
 - [Zuddl](https://zuddl.keka.com/careers): India software engineer role asks for 3+ years; watch for junior openings
 - [Wellfound React Native](https://wellfound.com/role/r/react-native): Job board that cannot be scraped here
 
-> Could not read: Ardentmc, Nuitee, Gate, 12Twenty, Abcellera, 12Jlkfsk
+> Could not read: Ardentmc, Nuitee, Asteriai, Remotewoman, Gate, Slangai, Seedify Fund, Picniccare, Perryhealthinc, Pelago, Pegasuslaboratoriesinc, Peregrinehealth, Peoplefinders, Payit, Pathai, Pacvue, Outsetmedical
 
 
 ---  
