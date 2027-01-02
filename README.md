@@ -2,7 +2,7 @@
 
 > Live aggregator powered by GitHub Actions, TypeScript, ATS APIs, YC & Paginated Scrapers.
 
-**Last Checked:** `Fri, 01 Jan 2027 16:32:15 GMT`  
+**Last Checked:** `Sat, 02 Jan 2027 15:15:55 GMT`  
 **Active Positions Found:** `485`
 
 ---
@@ -207,7 +207,7 @@ Filtered for React Native, software and forward deployed roles in India (office 
 | ✅ Active | **Lgads** | Software Engineer II | Bangalore, India | India | 2+ yrs | [Apply](https://jobs.ashbyhq.com/lgads/57f48091-6bf5-4dff-9e16-5f856f6c0b20) |
 | ✅ Active | **Modulrfinance** | Software Engineer -Backend | Pune | India | Years not stated | [Apply](https://boards.greenhouse.io/modulrfinance/jobs/7735424002?gh_jid=7735424002) |
 | ✅ Active | **Neuralconcept** | Product Quality Engineer &amp; Test Automation - India | Pune | India | Years not stated | [Apply](https://jobs.ashbyhq.com/neuralconcept/291e4eb7-9c61-4a67-8dfc-5b55c6c2d9ea) |
-| 🔥 **NEW** | **Nice** | Software Engineer, CX | India - Pune | India | 2+ yrs | [Apply](https://boards.eu.greenhouse.io/nice/jobs/5073576101?gh_jid=5073576101) |
+| 🔥 **NEW** | **Nice** | Software Engineer, CX | India - Pune | India | 2+ yrs | [Apply](https://boards.eu.greenhouse.io/nice/jobs/5078898101?gh_jid=5078898101) |
 | ✅ Active | **Omnidian** | Software Engineer I/II | Bangalore | India | 2+ yrs | [Apply](https://jobs.lever.co/omnidian/e4bd2d30-9fb0-443f-a7c6-628851828074) |
 | ✅ Active | **Orioninnovation** |  Backend Developer | Chennai, Tamil Nadu; Pune, Maharashtra, India | India | Years not stated | [Apply](https://www.orioninc.com/careers/job/?gh_jid=4735096006) |
 | ✅ Active | **Ownwell** | Software Engineer | Gurugram, India | India | 2+ yrs | [Apply](https://job-boards.greenhouse.io/ownwell/jobs/4441476006) |
@@ -220,7 +220,7 @@ Showing the first 200. Open `index.html` to filter all 485.
 - [Zuddl](https://zuddl.keka.com/careers): India software engineer role asks for 3+ years; watch for junior openings
 - [Wellfound React Native](https://wellfound.com/role/r/react-native): Job board that cannot be scraped here
 
-> Could not read: Protegrity, Ardentmc, Nuitee, Teravision, Asteriai, Swingeducation, Remotewoman, Samainc, Gate, Affirmedrxpbc, Slangai, Seedify Fund, Seatgeek, Science37, Scileads, Salsify, Roadrunner, Riviamind, Renpsg, Renaissancelearning Emea, Syndica
+> Could not read: Protegrity, Ardentmc, Nuitee, Teravision, Asteriai, Swingeducation, Enterpret, Remotewoman, Samainc, Gate, Acutechgroupinc, Abbyy, Acryldata, Mozilla, Olsson, Mindsquareag, Prosperhealth, Interdependence, Oscar, Thinkacademyus, Affirmedrxpbc, Slangai, Seedify Fund, Syndica
 
 
 ---  
